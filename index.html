@@ -318,20 +318,18 @@
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:40px 20px 50px}
 </style>
 </head>
-<body class="mode-intake">
+<body>
 
 <header class="hero">
   <div class="wrap">
     <h1>💻 Praktik Dasar Laptop & Windows 10/11 untuk Kerja Remote</h1>
-    <p id="heroSub">👋 Kita kenalan dulu, cek kebutuhan, lalu latihan langsung bagian yang diperlukan saja.</p>
-    <div class="profile" id="heroProfile"></div>
+    <p>👉 Ikuti langkah kerja → coba simulasinya → ulangi di laptop sendiri.</p>
   </div>
 </header>
 
 <nav class="toc">
   <div class="wrap" id="navWrap">
-    <a class="kenal" data-go="intake">👋 Kenalan & Rencana</a>
-    <span id="navMods"></span>
+    <a href="#m1">⏻ 1. Nyala/Mati</a><a href="#m2">🖱️ 2. Mouse</a><a href="#m3">⌨️ 3. Keyboard</a><a href="#m4">✍️ 4. Mengetik</a><a href="#m5">🪟 5. Aplikasi</a><a href="#m6">📶 6. Wi-Fi & Audio</a><a href="#m7">🕒 7. Waktu & Bahasa</a><a href="#m8">🧩 8. Snap & Alt+Tab</a><a href="#m9">⚡ 9. Shortcut</a><a href="#m10">🆘 10. Task Manager</a><a href="#mck">✅ Checklist</a>
     <div class="vers">🪟 Versi Windows:
       <span class="seg" id="verSeg"><button data-v="11" class="on">Windows 11</button><button data-v="10">Windows 10</button></span>
     </div>
@@ -340,61 +338,12 @@
 
 <main class="wrap">
 
-<!-- ======================= INTAKE ======================= -->
-<div id="intake">
-  <section>
-    <div class="card">
-      <div class="ihead"><span class="stepnum">1</span><h2>👋 Kenalan</h2></div>
-      <div class="g3">
-        <div class="field"><label class="l">🙂 Nama panggilan</label><input type="text" id="fName" placeholder="Contoh: Rina"></div>
-        <div class="field"><label class="l">🏠 Tinggal di zona waktu</label><div class="pills" data-g="zone"><button class="pill" data-v="WIB">WIB</button><button class="pill" data-v="WITA">WITA</button><button class="pill" data-v="WIT">WIT</button></div></div>
-        <div class="field"><label class="l">🌍 Target negara klien</label><select id="fClient"></select></div>
-        <div class="field"><label class="l">🪟 Windows di laptopnya</label><div class="pills" data-g="win"><button class="pill" data-v="11">Windows 11</button><button class="pill" data-v="10">Windows 10</button><button class="pill" data-v="?">Belum tahu</button></div>
-          <div class="help" id="winHelp" style="display:none">🔎 <b>Cek bareng sekarang:</b> tekan <kbd class="k">⊞ Win</kbd>, ketik <b>winver</b>, tekan <kbd class="k">Enter</kbd>. Jendela yang muncul menyebut <b>Windows 10</b> atau <b>Windows 11</b>.</div></div>
-        <div class="field"><label class="l">🖱️ Biasanya pakai</label><div class="pills" data-g="dev"><button class="pill" data-v="mouse">🖱️ Mouse</button><button class="pill" data-v="touch">👆 Touchpad</button><button class="pill" data-v="both">Keduanya</button></div></div>
-        <div class="field"><label class="l">💻 Seberapa sering pakai laptop</label><div class="pills" data-g="freq"><button class="pill" data-v="baru">🌱 Baru mulai</button><button class="pill" data-v="kadang">Kadang-kadang</button><button class="pill" data-v="sering">Hampir tiap hari</button></div></div>
-        <div class="field" style="grid-column:1/-1"><label class="l">🎒 Perlengkapan yang sudah ada</label>
-          <div class="chk" id="fGear"><label><input type="checkbox" value="headset"> 🎧 Headset dengan mic</label><label><input type="checkbox" value="webcam"> 📷 Kamera (bawaan/eksternal)</label><label><input type="checkbox" value="mouse"> 🖱️ Mouse</label><label><input type="checkbox" value="lan"> 🔌 Kabel LAN</label><label><input type="checkbox" value="wifi"> 📶 Wi-Fi rumah stabil</label></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:6px">
-    <div class="card">
-      <div class="ihead"><span class="stepnum">2</span><h2>🧭 Cek kebutuhan</h2></div>
-      <div class="tip">🧪 Minta peserta <b>langsung mempraktikkan</b> "Cek cepat" di laptopnya. Lancar → <b>✅ Sudah lancar</b> (modul disembunyikan). Ragu atau lama → <b>🤔 Masih ragu</b>. Tidak bisa → <b>❌ Belum bisa</b>.</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button class="btn" id="allBelum">❌ Tandai semua "Belum bisa" (untuk pemula total)</button></div>
-      <div id="needs"></div>
-    </div>
-  </section>
-
-  <section style="padding-top:6px">
-    <div class="card">
-      <div class="ihead"><span class="stepnum">3</span><h2>📋 Rencana belajar</h2></div>
-      <div id="planSum" style="margin-bottom:10px"></div>
-      <div class="plan" id="plan"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center">
-        <button class="btn pri big" id="startBtn">▶️ Mulai praktik</button>
-        <button class="btn" id="newBtn">🔄 Peserta baru (kosongkan)</button>
-        <span class="help" style="margin:0">💾 Isian tersimpan otomatis di browser ini.</span>
-      </div>
-    </div>
-  </section>
-</div>
-
 <!-- ======================= MATERI ======================= -->
 <div id="materi">
 
-<section id="hello" style="padding-bottom:0">
-  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <div><h2 id="helloT"></h2><div id="helloS" style="color:var(--muted)"></div></div>
-    <button class="btn" data-go="intake">✏️ Ubah rencana</button>
-  </div>
-</section>
-
 <!-- m1 -->
 <section class="mod" id="m1">
-  <div class="modhead"><span class="num"></span><h2>⏻ Menyalakan & Mematikan Laptop</h2><span class="badge"></span><div class="target">🎯 Bisa menyalakan laptop, masuk, lalu memilih Sleep / Restart / Shut down dengan benar.</div></div>
+  <div class="modhead"><span class="num">1</span><h2>⏻ Menyalakan & Mematikan Laptop</h2><div class="target">🎯 Bisa menyalakan laptop, masuk, lalu memilih Sleep / Restart / Shut down dengan benar.</div></div>
   <div class="split">
     <div class="card">
       <h3>🪜 Langkah kerja</h3>
@@ -430,7 +379,7 @@
 
 <!-- m2 -->
 <section class="mod" id="m2">
-  <div class="modhead"><span class="num"></span><h2>🖱️ Mouse & Touchpad</h2><span class="badge"></span><div class="target">🎯 Bisa klik kiri, klik kanan, klik dua kali, drag, dan scroll tanpa ragu.</div></div>
+  <div class="modhead"><span class="num">2</span><h2>🖱️ Mouse & Touchpad</h2><div class="target">🎯 Bisa klik kiri, klik kanan, klik dua kali, drag, dan scroll tanpa ragu.</div></div>
   <div class="note dev-touch">👆 <b>Touchpad:</b> pakai ujung jari, jangan ditekan keras. Kalau kursor tidak bergerak, cek tombol touchpad di keyboard (ikon kotak dengan jari).</div>
   <div class="mp">
     <div class="mt" id="mt-click"><h4>👈 Klik kiri</h4>
@@ -455,7 +404,7 @@
 
 <!-- m3 -->
 <section class="mod" id="m3">
-  <div class="modhead"><span class="num"></span><h2>⌨️ Keyboard & Tanda Baca</h2><span class="badge"></span><div class="target">🎯 Bisa mengetik huruf besar, @ . , ?, angka, menghapus salah ketik, dan memakai Caps Lock & Enter.</div></div>
+  <div class="modhead"><span class="num">3</span><h2>⌨️ Keyboard & Tanda Baca</h2><div class="target">🎯 Bisa mengetik huruf besar, @ . , ?, angka, menghapus salah ketik, dan memakai Caps Lock & Enter.</div></div>
   <div class="split">
     <div class="card">
       <h3>🧪 Praktik: ketik persis seperti contoh</h3>
@@ -474,7 +423,7 @@
 
 <!-- m4 -->
 <section class="mod" id="m4">
-  <div class="modhead"><span class="num"></span><h2>✍️ Mengetik Kalimat Bahasa Inggris ke Klien</h2><span class="badge"></span><div class="target">🎯 Bisa mengetik kalimat kerja berbahasa Inggris dengan rapi: huruf besar, koma, titik, tanda tanya.</div></div>
+  <div class="modhead"><span class="num">4</span><h2>✍️ Mengetik Kalimat Bahasa Inggris ke Klien</h2><div class="target">🎯 Bisa mengetik kalimat kerja berbahasa Inggris dengan rapi: huruf besar, koma, titik, tanda tanya.</div></div>
   <div class="split" style="grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr)">
     <div class="card"><h3>📋 Pilih kalimat</h3><div class="sentlist" id="sentList"></div></div>
     <div class="card">
@@ -492,7 +441,7 @@
 
 <!-- m5 -->
 <section class="mod" id="m5">
-  <div class="modhead"><span class="num"></span><h2>🪟 Membuka & Menutup Aplikasi</h2><span class="badge"></span><div class="target">🎯 Bisa membuka aplikasi dari Start, taskbar, desktop, dan pencarian; memakai minimize, maximize, close.</div></div>
+  <div class="modhead"><span class="num">5</span><h2>🪟 Membuka & Menutup Aplikasi</h2><div class="target">🎯 Bisa membuka aplikasi dari Start, taskbar, desktop, dan pencarian; memakai minimize, maximize, close.</div></div>
   <div class="split">
     <div class="card">
       <h3>🪜 Langkah kerja</h3>
@@ -525,7 +474,7 @@
 
 <!-- m6 -->
 <section class="mod" id="m6">
-  <div class="modhead"><span class="num"></span><h2>📶 Wi-Fi, 🎧 Headset, 🎙️ Mikrofon, 📷 Kamera</h2><span class="badge"></span><div class="target">🎯 Bisa menyambung Wi-Fi dan memastikan headset, mic, dan kamera siap sebelum meeting dengan klien.</div></div>
+  <div class="modhead"><span class="num">6</span><h2>📶 Wi-Fi, 🎧 Headset, 🎙️ Mikrofon, 📷 Kamera</h2><div class="target">🎯 Bisa menyambung Wi-Fi dan memastikan headset, mic, dan kamera siap sebelum meeting dengan klien.</div></div>
   <div class="split">
     <div class="card">
       <h3>🪜 Langkah kerja</h3>
@@ -542,7 +491,7 @@
       <div class="w11"><div class="path"><span>⊞ Win + I</span><i>›</i><span>Privacy & security</span><i>›</i><span>Camera</span></div><ol class="steps"><li>Nyalakan <b>Camera access</b> dan <b>Let apps access your camera</b>.</li></ol></div>
       <div class="w10"><div class="path"><span>⊞ Win + I</span><i>›</i><span>Privacy</span><i>›</i><span>Camera</span></div><ol class="steps"><li>Nyalakan <b>Allow access to the camera</b> dan <b>Allow apps to access your camera</b>.</li></ol></div>
       <div class="note">🎛️ Di Zoom / Google Meet / Teams, pilih headset juga di pengaturan audio aplikasinya.</div>
-      <div class="note" id="noHeadset" style="display:none">🎧 Belum punya headset? Sementara bisa pakai <b>earphone HP berkabel yang ada mic-nya</b>.</div>
+      <div class="note">🎧 Belum punya headset? Sementara bisa pakai <b>earphone HP berkabel yang ada mic-nya</b>.</div>
     </div>
     <div class="card">
       <div class="simlabel">🧪 Praktik 1: sambungkan Wi-Fi & pilih headset</div>
@@ -564,7 +513,7 @@
 
 <!-- m7 -->
 <section class="mod" id="m7">
-  <div class="modhead"><span class="num"></span><h2>🕒 Zona Waktu & ⌨️ Keyboard Bahasa Inggris</h2><span class="badge"></span><div class="target">🎯 Bisa mengatur jam laptop, menghitung jam di negara klien, dan memakai keyboard English (US).</div></div>
+  <div class="modhead"><span class="num">7</span><h2>🕒 Zona Waktu & ⌨️ Keyboard Bahasa Inggris</h2><div class="target">🎯 Bisa mengatur jam laptop, menghitung jam di negara klien, dan memakai keyboard English (US).</div></div>
   <div class="g2">
     <div class="card" style="margin:0">
       <h3>🪜 Mengatur zona waktu</h3>
@@ -602,6 +551,10 @@
   </div>
   <div class="card">
     <h3>🧪 Praktik: menghitung jam meeting dengan klien</h3>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-size:.92rem">
+      <span>🏠 Zona kamu: <span class="pills" id="zonePills" style="display:inline-flex"><button class="pill on" data-v="WIB">WIB</button><button class="pill" data-v="WITA">WITA</button><button class="pill" data-v="WIT">WIT</button></span></span>
+      <span>🌍 Negara klien: <select id="clientSel" style="font:inherit;padding:5px 10px;border-radius:8px;border:1px solid #bfc9d4"></select></span>
+    </div>
     <div class="clocks" id="clocks"></div>
     <div class="conv" style="margin-top:14px">
       <div class="qq" id="cvQ"></div>
@@ -614,7 +567,7 @@
 
 <!-- m8 -->
 <section class="mod" id="m8">
-  <div class="modhead"><span class="num"></span><h2>🧩 Dua Aplikasi Berdampingan & Pindah Jendela</h2><span class="badge"></span><div class="target">🎯 Bisa menaruh email dan kalender/spreadsheet kiri-kanan (Snap) dan berpindah cepat dengan Alt+Tab.</div></div>
+  <div class="modhead"><span class="num">8</span><h2>🧩 Dua Aplikasi Berdampingan & Pindah Jendela</h2><div class="target">🎯 Bisa menaruh email dan kalender/spreadsheet kiri-kanan (Snap) dan berpindah cepat dengan Alt+Tab.</div></div>
   <div class="split">
     <div class="card">
       <h3>🪜 Langkah kerja</h3>
@@ -645,7 +598,7 @@
 
 <!-- m9 -->
 <section class="mod" id="m9">
-  <div class="modhead"><span class="num"></span><h2>⚡ Shortcut Kerja</h2><span class="badge"></span><div class="target">🎯 Bisa memakai template balasan (Ctrl+C/Ctrl+V), screenshot (Win+Shift+S), dan kunci layar (Win+L).</div></div>
+  <div class="modhead"><span class="num">9</span><h2>⚡ Shortcut Kerja</h2><div class="target">🎯 Bisa memakai template balasan (Ctrl+C/Ctrl+V), screenshot (Win+Shift+S), dan kunci layar (Win+L).</div></div>
   <div class="card">
     <h3>🧪 Praktik 1: balas email klien pakai template</h3>
     <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
@@ -710,7 +663,7 @@
 
 <!-- m10 -->
 <section class="mod" id="m10">
-  <div class="modhead"><span class="num"></span><h2>🆘 Aplikasi Macet (Task Manager)</h2><span class="badge"></span><div class="target">🎯 Bisa menutup aplikasi yang "Not Responding" tanpa mematikan laptop.</div></div>
+  <div class="modhead"><span class="num">10</span><h2>🆘 Aplikasi Macet (Task Manager)</h2><div class="target">🎯 Bisa menutup aplikasi yang "Not Responding" tanpa mematikan laptop.</div></div>
   <div class="split">
     <div class="card">
       <h3>🪜 Langkah kerja</h3>
@@ -764,21 +717,9 @@ function missions(listEl, progEl, items, done) {
   progEl.style.width = (100 * items.filter(([k]) => done.has(k)).length / items.length) + '%';
 }
 
-/* ======================= INTAKE ======================= */
-const MODS = [
-  {id:'m1', ic:'⏻', t:'Menyalakan & mematikan laptop', c:'Menyalakan, masuk dengan PIN, Sleep, Restart, Shut down', q:'Minta peserta me-<b>Restart</b> laptopnya, lalu masuk lagi.'},
-  {id:'m2', ic:'🖱️', t:'Mouse & touchpad', c:'Klik kiri, klik kanan, klik dua kali, drag, scroll', q:'Minta <b>klik kanan</b> di desktop → Refresh, lalu buka satu folder dengan klik dua kali.'},
-  {id:'m3', ic:'⌨️', t:'Keyboard & tanda baca', c:'Huruf besar, @ . , ?, angka, Backspace, Caps Lock, Enter', q:'Minta mengetik alamat <b>email-nya sendiri</b> di Notepad.'},
-  {id:'m4', ic:'✍️', t:'Mengetik kalimat bahasa Inggris', c:'Mengetik kalimat kerja ke klien dengan rapi', q:'Minta mengetik: <i>Hi, thank you for your email.</i>'},
-  {id:'m5', ic:'🪟', t:'Membuka & menutup aplikasi', c:'Start Menu, taskbar, desktop, pencarian; minimize, maximize, close', q:'Minta membuka <b>Notepad</b> lalu menutupnya.'},
-  {id:'m6', ic:'📶', t:'Wi-Fi, headset, mikrofon, kamera', c:'Menyambung Wi-Fi, memilih headset, tes mic & kamera', q:'Minta menyambung Wi-Fi dan memilih headset sebagai suara keluar.'},
-  {id:'m7', ic:'🕒', t:'Zona waktu & keyboard Inggris', c:'Mengatur jam, menghitung jam klien, keyboard English (US)', q:'Tanya: <b>jam berapa sekarang di negara klien?</b> Boleh cari cara sendiri.'},
-  {id:'m8', ic:'🧩', t:'Dua aplikasi berdampingan & Alt+Tab', c:'Snap kiri-kanan, pindah jendela', q:'Minta menaruh browser & Notepad <b>kiri-kanan</b>.'},
-  {id:'m9', ic:'⚡', t:'Shortcut kerja', c:'Ctrl+C/Ctrl+V, Win+Shift+S, Win+L', q:'Minta screenshot <b>sebagian layar</b> lalu tempel ke chat.'},
-  {id:'m10', ic:'🆘', t:'Aplikasi macet (Task Manager)', c:'Menutup aplikasi "Not Responding"', q:'Minta membuka <b>Task Manager</b>.'}
-];
+/* ======================= SETTINGS ======================= */
 const CLIENTS = [
-  ['', '🤷 Belum tahu', ''],
+  ['', '🌐 Acak (London / New York / Sydney)', ''],
   ['us-ny', '🇺🇸 Amerika Serikat (New York)', 'America/New_York'],
   ['us-la', '🇺🇸 Amerika Serikat (Los Angeles)', 'America/Los_Angeles'],
   ['uk', '🇬🇧 Inggris (London)', 'Europe/London'],
@@ -789,72 +730,16 @@ const CLIENTS = [
   ['ae', '🇦🇪 Uni Emirat Arab (Dubai)', 'Asia/Dubai'],
   ['sg', '🇸🇬 Singapura', 'Asia/Singapore']
 ];
-const RATE = {ok:['✅ Sudah lancar','b-ok'], ragu:['🤔 Masih ragu','b-ragu'], belum:['❌ Belum bisa','b-belum']};
-const KEY = 'praktikWindowsRemote_v1';
-let S = {name:'', zone:'WIB', client:'', win:'11', dev:'both', freq:'', gear:[], rate:{}, inc:{}};
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = Object.assign(S, s); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-
-$('#fClient').innerHTML = CLIENTS.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('');
-$('#needs').innerHTML = MODS.map(m => `<div class="need" data-m="${m.id}">
-  <div><div class="t"><span>${m.ic}</span>${m.t}</div><div class="c">Bisa: ${m.c}</div></div>
-  <div class="q">🧪 <b>Cek cepat:</b> ${m.q}</div>
-  <div class="rate">${Object.entries(RATE).map(([k, v]) => `<button data-r="${k}">${v[0]}</button>`).join('')}</div></div>`).join('');
-
-const included = id => S.inc[id] !== undefined ? S.inc[id] : S.rate[id] !== 'ok';
+const S = {name:'', zone:'WIB', client:'', win:'11'};
 function applyProfile() {
   document.body.classList.toggle('v10', S.win === '10');
-  document.querySelectorAll('#verSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === (S.win === '10' ? '10' : '11')));
-  document.body.classList.remove('d-mouse', 'd-touch');
-  if (S.dev === 'mouse') document.body.classList.add('d-mouse');
-  if (S.dev === 'touch') document.body.classList.add('d-touch');
-  $('#noHeadset').style.display = S.gear.includes('headset') ? 'none' : '';
+  document.querySelectorAll('#verSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === S.win));
 }
-function renderIntake() {
-  $('#fName').value = S.name;
-  $('#fClient').value = S.client;
-  document.querySelectorAll('.pills').forEach(g => g.querySelectorAll('.pill').forEach(p => p.classList.toggle('on', S[g.dataset.g] === p.dataset.v)));
-  $('#winHelp').style.display = S.win === '?' ? '' : 'none';
-  document.querySelectorAll('#fGear input').forEach(i => i.checked = S.gear.includes(i.value));
-  document.querySelectorAll('.need').forEach(n => n.querySelectorAll('.rate button').forEach(b => b.classList.toggle('on', S.rate[n.dataset.m] === b.dataset.r)));
-  renderPlan(); applyProfile();
-}
-function renderPlan() {
-  const inc = MODS.filter(m => included(m.id));
-  const rated = Object.keys(S.rate).length;
-  $('#planSum').innerHTML = `📌 <b>${inc.length} dari ${MODS.length} modul</b> akan dipraktikkan${S.name ? ' bersama <b>' + S.name + '</b>' : ''}. ${rated < MODS.length ? `<span style="color:var(--muted)">(${MODS.length - rated} modul belum dicek, otomatis ikut ditampilkan)</span>` : ''} Centang/hapus centang untuk mengubah.`;
-  $('#plan').innerHTML = MODS.map(m => { const r = S.rate[m.id]; const on = included(m.id);
-    return `<label class="${on ? 'on' : ''}"><input type="checkbox" data-m="${m.id}" ${on ? 'checked' : ''}> ${m.ic} ${m.t}<span class="badge ${r ? RATE[r][1] : 'b-na'}">${r ? RATE[r][0] : 'Belum dicek'}</span></label>`; }).join('');
-}
-$('#fName').oninput = e => { S.name = e.target.value.trim(); save(); renderPlan(); };
-$('#fClient').onchange = e => { S.client = e.target.value; save(); };
-document.querySelectorAll('.pills').forEach(g => g.addEventListener('click', e => { const p = e.target.closest('.pill'); if (!p) return; S[g.dataset.g] = p.dataset.v; save(); renderIntake(); }));
-$('#fGear').onchange = () => { S.gear = [...document.querySelectorAll('#fGear input:checked')].map(i => i.value); save(); applyProfile(); };
-$('#needs').addEventListener('click', e => { const b = e.target.closest('.rate button'); if (!b) return; const id = b.closest('.need').dataset.m; S.rate[id] = b.dataset.r; delete S.inc[id]; save(); renderIntake(); });
-$('#plan').addEventListener('change', e => { S.inc[e.target.dataset.m] = e.target.checked; save(); renderPlan(); });
-$('#allBelum').onclick = () => { MODS.forEach(m => S.rate[m.id] = 'belum'); S.inc = {}; save(); renderIntake(); };
-$('#newBtn').onclick = () => { if (!confirmNew()) return; S = {name:'', zone:'WIB', client:'', win:'11', dev:'both', freq:'', gear:[], rate:{}, inc:{}}; save(); renderIntake(); window.scrollTo(0, 0); };
-function confirmNew() { const b = $('#newBtn'); if (b.dataset.sure) { delete b.dataset.sure; b.textContent = '🔄 Peserta baru (kosongkan)'; return true; } b.dataset.sure = 1; b.textContent = '⚠️ Klik sekali lagi untuk mengosongkan'; setTimeout(() => { delete b.dataset.sure; b.textContent = '🔄 Peserta baru (kosongkan)'; }, 3000); return false; }
-
-function startMateri() {
-  applyProfile();
-  const inc = MODS.filter(m => included(m.id));
-  let n = 0;
-  MODS.forEach(m => { const sec = $('#' + m.id), on = included(m.id); sec.style.display = on ? '' : 'none';
-    if (on) { sec.querySelector('.num').textContent = ++n; const r = S.rate[m.id]; const bd = sec.querySelector('.badge'); bd.className = 'badge ' + (r ? RATE[r][1] : 'b-na'); bd.textContent = r ? RATE[r][0] : 'Belum dicek'; } });
-  $('#navMods').innerHTML = inc.map((m, i) => `<a class="mlink" href="#${m.id}">${m.ic} ${i + 1}</a>`).join('') + '<a class="mlink" href="#mck">✅ Checklist</a>';
-  $('#helloT').textContent = `${S.name ? 'Halo, ' + S.name + '!' : 'Halo!'} 👋 Hari ini kita praktik ${inc.length} modul`;
-  $('#helloS').innerHTML = inc.map(m => `${m.ic} ${m.t}`).join(' · ') || 'Tidak ada modul dipilih. Klik "Ubah rencana".';
-  const cl = CLIENTS.find(c => c[0] === S.client);
-  $('#heroProfile').innerHTML = [S.name && '🙂 ' + S.name, '🏠 ' + S.zone, cl && cl[0] && '🌍 Klien: ' + cl[1], S.win !== '?' && '🪟 Windows ' + S.win, {mouse:'🖱️ Mouse', touch:'👆 Touchpad', both:'🖱️👆 Mouse & touchpad'}[S.dev]].filter(Boolean).map(x => `<span>${x}</span>`).join('');
-  document.body.className = document.body.className.replace('mode-intake', 'mode-materi');
-  if (!document.body.classList.contains('mode-materi')) document.body.classList.add('mode-materi');
-  buildSentences(); tRender(); tzInit(); clocks(); newQ(); window.scrollTo(0, 0);
-}
-function goIntake() { document.body.classList.remove('mode-materi'); document.body.classList.add('mode-intake'); $('#heroProfile').innerHTML = ''; renderIntake(); window.scrollTo(0, 0); }
-$('#startBtn').onclick = startMateri;
-document.addEventListener('click', e => { const g = e.target.closest('[data-go="intake"]'); if (g) { e.preventDefault(); goIntake(); } });
-document.querySelectorAll('#verSeg button').forEach(b => b.onclick = () => { S.win = b.dataset.v; save(); applyProfile(); if (!document.body.classList.contains('mode-materi')) renderIntake(); });
+document.querySelectorAll('#verSeg button').forEach(b => b.onclick = () => { S.win = b.dataset.v; applyProfile(); });
+$('#clientSel').innerHTML = CLIENTS.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('');
+$('#clientSel').onchange = e => { S.client = e.target.value; clocks(); newQ(); };
+$('#zonePills').addEventListener('click', e => { const p = e.target.closest('.pill'); if (!p) return; S.zone = p.dataset.v;
+  document.querySelectorAll('#zonePills .pill').forEach(x => x.classList.toggle('on', x === p)); tzInit(); clocks(); newQ(); });
 
 /* real-laptop checklists */
 document.querySelectorAll('.real').forEach(r => {
@@ -1002,7 +887,7 @@ function buildSentences() {
     ['I have scheduled the meeting for Monday at 10 AM.', 'Saya sudah menjadwalkan meeting hari Senin jam 10 pagi.'],
     ['Please let me know if you have any questions.', 'Kabari saya kalau ada pertanyaan.'],
     ['I will get back to you by the end of the day.', 'Saya akan mengabari Anda sebelum akhir hari ini.'],
-    ['Best regards, ' + (S.name || 'Rina'), 'Salam, ' + (S.name || 'Rina') + ' (penutup email)']
+    ['Thank you, and have a great day!', 'Terima kasih, semoga hari Anda menyenangkan! (penutup email)']
   ];
 }
 function hintFor(ch) {
@@ -1215,7 +1100,7 @@ function clocks() {
     const g = hr >= 5 && hr < 12 ? '☀️ Good morning' : hr >= 12 && hr < 18 ? '🌤️ Good afternoon' : hr >= 18 && hr < 22 ? '🌙 Good evening' : '😴 Larut malam: jangan hubungi klien';
     return `<div class="clk ${c}"><small>${n}</small><div class="c">${d.toLocaleTimeString('id-ID', {timeZone:z, hour:'2-digit', minute:'2-digit'})}</div><small>${d.toLocaleDateString('id-ID', {timeZone:z, weekday:'long'})}</small><div class="greet">${g}</div></div>`; }).join('');
 }
-setInterval(() => { if (document.body.classList.contains('mode-materi')) clocks(); }, 20000);
+setInterval(clocks, 20000);
 let CQ = null;
 function newQ() {
   const cl = CLIENTS.find(c => c[0] === S.client && c[2]);
@@ -1339,7 +1224,7 @@ function ckR() {
 $('#ck').addEventListener('change', e => { const i = +e.target.dataset.i; e.target.checked ? ckD.add(i) : ckD.delete(i); ckR(); });
 ckR();
 
-renderIntake();
+applyProfile(); tzInit(); clocks(); newQ();
 </script>
 </body>
 </html>
