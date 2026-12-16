@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praktik Dasar Laptop & Windows 10/11 untuk Kerja Remote</title>
+<style>
+  :root{
+    --win:#0067c0; --win-d:#003e92; --win-l:#e6f0fb;
+    --ink:#1b2430; --muted:#5d6b7a; --line:#d8dfe7; --bg:#f4f7fb;
+    --green:#0f7b3f; --green-l:#e3f5ea; --red:#c42b1c; --red-l:#fdecea;
+    --amber:#b86e00; --amber-l:#fff4dc;
+  }
+  *{box-sizing:border-box}
+  html{font-size:clamp(15px,0.95vw,19px);scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .wrap{max-width:min(1600px,94vw);margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(135deg,var(--win-d),var(--win) 55%,#3b8fe0);color:#fff;padding:36px 0 30px}
+  .hero h1{margin:0 0 4px;font-size:2.3rem;letter-spacing:-.5px}
+  .hero p{margin:0;font-size:1.08rem;opacity:.95}
+  nav.toc{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.04)}
+  nav.toc .wrap{display:flex;gap:2px;flex-wrap:wrap;align-items:center;padding-top:6px;padding-bottom:6px}
+  nav.toc a{text-decoration:none;color:var(--ink);font-size:.84rem;padding:5px 9px;border-radius:6px;white-space:nowrap;cursor:pointer}
+  nav.toc a:hover{background:var(--win-l);color:var(--win-d)}
+  nav.toc a.kenal{font-weight:700;color:var(--win-d)}
+  .vers{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
+  .seg{display:inline-flex;border:1px solid #bfc9d4;border-radius:8px;overflow:hidden}
+  .seg button{font:inherit;font-size:.86rem;border:0;background:#fff;padding:6px 12px;cursor:pointer;color:var(--ink)}
+  .seg button.on{background:var(--win);color:#fff}
+  body.mode-intake #materi, body.mode-materi #intake{display:none}
+  body.mode-intake nav .mlink{display:none}
+  section{padding:30px 0 4px;scroll-margin-top:60px}
+  h2{font-size:1.5rem;margin:0}
+  h3{margin:0 0 10px;font-size:1.12rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+  .split > .card{margin:0}
+  @media (max-width:1100px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+  @media (max-width:720px){.g2,.g3{grid-template-columns:1fr}}
+  .tip{background:var(--green-l);border-left:5px solid var(--green);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.93rem}
+  .warn{background:var(--red-l);border-left:5px solid var(--red);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.93rem}
+  .note{background:var(--amber-l);border-left:5px solid #e0a100;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.93rem}
+  kbd.k{display:inline-block;border:1px solid #b9c3cf;border-bottom-width:3px;border-radius:6px;padding:0 7px;background:#fff;font-family:"Segoe UI",sans-serif;font-weight:700;font-size:.86em;color:var(--ink);white-space:nowrap;line-height:1.55}
+  .plus{color:var(--muted);font-weight:700;margin:0 2px}
+  .path{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:.84rem;margin:2px 0 6px}
+  .path span{background:var(--win-l);color:var(--win-d);border-radius:6px;padding:1px 8px;font-weight:600}
+  .path i{font-style:normal;color:var(--muted)}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:4px 0 10px}
+  ol.steps li{counter-increment:s;position:relative;padding:5px 0 5px 38px;font-size:.95rem}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:26px;height:26px;border-radius:50%;background:var(--win);color:#fff;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+  .sub{font-weight:700;font-size:.95rem;margin:12px 0 2px;color:var(--win-d)}
+  .btn{font:inherit;font-size:.92rem;border:1px solid #bfc9d4;background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:var(--win);color:var(--win)}
+  .btn.pri{background:var(--win);color:#fff;border-color:var(--win)}
+  .btn.pri:hover{background:var(--win-d);color:#fff}
+  .btn.big{font-size:1.05rem;padding:11px 22px;border-radius:10px}
+  .feedback{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.95rem;min-height:44px;margin-top:10px}
+  ul.mis{list-style:none;padding:0;margin:6px 0;font-size:.92rem}
+  ul.mis li{padding:2px 0;color:var(--muted)} ul.mis li.done{color:var(--green);font-weight:600}
+  .prog{height:10px;background:#e4e9ef;border-radius:10px;overflow:hidden;margin:8px 0}
+  .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#3cc07a);transition:width .3s}
+  .simlabel{font-size:.78rem;font-weight:700;color:var(--win-d);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+  body.v10 .w11{display:none!important} body:not(.v10) .w10{display:none!important}
+  body.d-mouse .dev-touch{display:none!important} body.d-touch .dev-mouse{display:none!important}
+  i.winlogo{display:inline-block;width:16px;height:16px;vertical-align:-2px;background:linear-gradient(#0a7ae0,#0a7ae0) 0 0/7px 7px no-repeat,linear-gradient(#0a7ae0,#0a7ae0) 9px 0/7px 7px no-repeat,linear-gradient(#0a7ae0,#0a7ae0) 0 9px/7px 7px no-repeat,linear-gradient(#0a7ae0,#0a7ae0) 9px 9px/7px 7px no-repeat}
+
+  /* ===== intake ===== */
+  .stepnum{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--win);color:#fff;font-weight:700;margin-right:10px;flex:none}
+  .ihead{display:flex;align-items:center;margin-bottom:12px}
+  .field label.l{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+  .field input[type=text],.field select{font:inherit;font-size:.95rem;padding:8px 12px;border:1px solid #bfc9d4;border-radius:8px;width:100%;background:#fff}
+  .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pill{font:inherit;font-size:.9rem;border:1px solid #bfc9d4;background:#fff;border-radius:30px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+  .pill:hover{border-color:var(--win)}
+  .pill.on{background:var(--win);border-color:var(--win);color:#fff}
+  .chk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.92rem}
+  .chk label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .chk input{width:18px;height:18px;accent-color:var(--win)}
+  .help{font-size:.84rem;color:var(--muted);margin-top:6px}
+  .need{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+  .need:last-child{border-bottom:0}
+  .need .t{font-weight:700} .need .t span{font-size:1.2rem;margin-right:4px}
+  .need .c{font-size:.86rem;color:var(--muted)}
+  .need .q{font-size:.86rem;background:var(--amber-l);border-radius:8px;padding:6px 10px}
+  .rate{display:flex;gap:6px;flex-wrap:wrap}
+  .rate button{font:inherit;font-size:.85rem;border:1px solid #bfc9d4;background:#fff;border-radius:30px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+  .rate button.on[data-r="ok"]{background:var(--green);border-color:var(--green);color:#fff}
+  .rate button.on[data-r="ragu"]{background:#e0a100;border-color:#e0a100;color:#fff}
+  .rate button.on[data-r="belum"]{background:var(--red);border-color:var(--red);color:#fff}
+  @media (max-width:1000px){.need{grid-template-columns:1fr}}
+  .plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .plan label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;background:#fff;font-size:.95rem}
+  .plan label.on{border-color:var(--win);background:var(--win-l)}
+  .plan input{width:18px;height:18px;accent-color:var(--win)}
+  .badge{font-size:.75rem;font-weight:700;border-radius:20px;padding:1px 9px;margin-left:auto;white-space:nowrap}
+  .b-ok{background:var(--green-l);color:var(--green)} .b-ragu{background:var(--amber-l);color:var(--amber)} .b-belum{background:var(--red-l);color:var(--red)} .b-na{background:#eef1f4;color:var(--muted)}
+  .profile{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .profile span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:3px 12px;font-size:.86rem}
+
+  /* ===== module ===== */
+  .modhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .modhead .num{background:var(--win);color:#fff;border-radius:9px;min-width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;padding:0 8px}
+  .target{color:var(--muted);font-size:.95rem;width:100%}
+  .real{background:#fff;border:2px dashed var(--win);border-radius:14px;padding:14px 18px;margin:14px 0}
+  .real b.h{display:block;color:var(--win-d);margin-bottom:6px}
+  .real label{display:flex;gap:8px;align-items:flex-start;font-size:.94rem;padding:3px 0;cursor:pointer}
+  .real input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex:none}
+  .real label.on{color:var(--green);text-decoration:line-through}
+
+  /* ===== power sim ===== */
+  .laptop{max-width:600px;margin:0 auto}
+  .lscreen{aspect-ratio:16/10;background:#111;border:12px solid #2a2f36;border-radius:14px 14px 0 0;position:relative;overflow:hidden;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;user-select:none}
+  .lbase{height:22px;background:linear-gradient(#cfd5dc,#aab2bb);border-radius:0 0 18px 18px;margin:0 -24px;position:relative}
+  .pbtn{position:absolute;right:46px;top:-1px;transform:translateY(-130%);width:46px;height:46px;border-radius:50%;border:3px solid #2a2f36;background:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .pbtn:hover{background:var(--win-l)}
+  .bootlogo{display:grid;grid-template-columns:repeat(2,34px);gap:5px;margin:0 auto 22px;width:73px}
+  .bootlogo i{width:34px;height:34px;background:#1a8cff}
+  .dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin:0 3px;animation:b 1s infinite}
+  .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,100%{opacity:.2}50%{opacity:1}}
+  .lockbg{position:absolute;inset:0;background:linear-gradient(160deg,#16324f,#2d6aa8 60%,#8bbbe8);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+  .lockbg .tm{font-size:3.4rem;font-weight:300;line-height:1}
+  .lockbg input{font:inherit;padding:6px 10px;border-radius:6px;border:0;margin-top:8px;text-align:center;width:150px}
+  .minidesk{position:absolute;inset:0;background:linear-gradient(135deg,#1e5bb8,#5aa0e6 60%,#a9d2ff)}
+  .minitb{position:absolute;left:0;right:0;bottom:0;height:34px;background:rgba(240,244,250,.94);display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink);font-size:.85rem}
+  .minitb button{border:0;background:none;cursor:pointer;padding:4px 8px;border-radius:6px} .minitb button:hover,.minitb button.on{background:#dde6f0}
+  .minism{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:62%;background:#f3f6fa;color:var(--ink);border-radius:10px;padding:12px;text-align:left;font-size:.85rem;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .minism .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d7dee6;margin-top:10px;padding-top:8px;position:relative}
+  .pwmenu{position:absolute;right:0;bottom:36px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);overflow:hidden}
+  .pwmenu button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:7px 16px;cursor:pointer;font:inherit;font-size:.85rem}
+  .pwmenu button:hover{background:var(--win-l)}
+  .pwicon{border:0;background:none;cursor:pointer;font-size:1.1rem;border-radius:6px;padding:2px 8px} .pwicon:hover{background:#dde6f0}
+
+  /* ===== mouse ===== */
+  .mp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  @media (max-width:1100px){.mp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .mt{background:#fff;border:2px dashed #c6d1dd;border-radius:14px;padding:14px;text-align:center;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;user-select:none}
+  .mt.ok{border-style:solid;border-color:var(--green);background:#f6fcf8}
+  .mt h4{margin:0;font-size:1rem}
+  .mt .how{font-size:.8rem;color:var(--ink);background:var(--win-l);border-radius:8px;padding:5px 8px;margin-top:6px;width:100%}
+  .mt small{color:var(--muted);font-size:.8rem}
+  .clickme{font:inherit;font-weight:700;padding:12px 18px;border-radius:10px;border:0;background:var(--win);color:#fff;cursor:pointer}
+  .rzone{width:100%;flex:1;margin:8px 0;border-radius:10px;background:#f1f5fa;border:1px solid #d6e0ea;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--win-d);position:relative;min-height:80px}
+  .ctx{position:absolute;background:#fff;border:1px solid #ccd;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.2);text-align:left;font-size:.82rem;z-index:5;min-width:130px}
+  .ctx div{padding:5px 12px} .ctx div:hover{background:var(--win-l)}
+  .fold{font-size:3rem;cursor:pointer;border-radius:10px;padding:4px 14px;border:2px solid transparent}
+  .fold.sel{background:var(--win-l);border-color:#9cc3ec}
+  .dragzone{width:100%;flex:1;display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+  .dfile{font-size:.78rem;background:#fff;border:1px solid #ccd;border-radius:8px;padding:6px;cursor:grab;touch-action:none;position:relative;z-index:3}
+  .dfile b{display:block;font-size:2rem}
+  .dfile.dragging{cursor:grabbing;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .dtarget{font-size:.78rem;border:2px dashed #b9c6d4;border-radius:10px;padding:8px;min-width:86px}
+  .dtarget b{display:block;font-size:2rem} .dtarget.over{border-color:var(--win);background:var(--win-l)}
+  .scbox{width:100%;height:110px;overflow-y:auto;border:1px solid #ccd;border-radius:10px;text-align:left;font-size:.8rem;padding:6px;margin:8px 0;background:#fafcff}
+  .scbox p{margin:4px 0;background:#fff;border-radius:6px;padding:3px 7px;border:1px solid #e3e8ee}
+
+  /* ===== keyboard ===== */
+  .kb{background:#2b3340;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;user-select:none}
+  .kr{display:flex;gap:6px}
+  .key{flex:1 1 0;min-width:0;height:44px;background:#f7f9fb;border-radius:7px;border-bottom:3px solid #b8c2cd;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:.78rem;font-weight:600;cursor:pointer;transition:transform .05s}
+  .key small{font-size:.64rem;color:var(--muted);font-weight:500;line-height:1}
+  .key.cs{background:#fff4dc;border-bottom-color:#e0a100}
+  .key.down{background:var(--win)!important;color:#fff;transform:translateY(2px);border-bottom-width:1px}
+  .key.down small{color:#dbe9fb}
+  .key.lit{outline:3px solid #e0a100}
+  .w15{flex-grow:1.5}.w18{flex-grow:1.8}.w2{flex-grow:2}.w22{flex-grow:2.2}.w24{flex-grow:2.4}.w28{flex-grow:2.8}.w6{flex-grow:6}
+  .kinfo{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:54px;margin-top:10px;font-size:.93rem}
+  .capsind{display:inline-block;padding:1px 10px;border-radius:20px;font-size:.8rem;font-weight:700;background:#e4e9ef;color:var(--muted)}
+  .capsind.on{background:var(--red);color:#fff}
+  .drill{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 34px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .drill:last-child{border-bottom:0}
+  .drill .lb{font-size:.88rem} .drill .lb code{display:block;font-family:Consolas,monospace;font-size:1rem;font-weight:700;color:var(--win-d)}
+  .drill input{font-family:Consolas,monospace;font-size:1rem;padding:7px 10px;border:2px solid #bfc9d4;border-radius:8px;width:100%}
+  .drill input:focus{border-color:var(--win);outline:none}
+  .drill .st{font-size:1.3rem;text-align:center}
+  .drill.ok input{border-color:var(--green);background:#f3fbf6}
+
+  /* ===== typing ===== */
+  .target-t{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:1.4rem;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;letter-spacing:.5px;line-height:1.8;word-break:break-word}
+  .target-t span.ok{color:var(--green);background:#e9f8ef}
+  .target-t span.bad{color:#fff;background:var(--red);border-radius:2px}
+  .target-t span.cur{border-bottom:3px solid var(--win);background:var(--win-l)}
+  .tin{width:100%;font-family:Consolas,Menlo,monospace;font-size:1.2rem;padding:11px 14px;border:2px solid var(--win);border-radius:10px;margin-top:10px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 14px;font-size:.88rem}
+  .stats b{font-size:1.15rem;display:block}
+  .hint{font-size:1.02rem;background:var(--amber-l);border-radius:10px;padding:9px 14px;margin-top:10px}
+  .sentlist{display:flex;flex-direction:column;gap:6px}
+  .sentlist button{font:inherit;font-size:.9rem;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer}
+  .sentlist button.on{border-color:var(--win);background:var(--win-l)}
+  .sentlist button small{display:block;color:var(--muted);font-size:.78rem}
+
+  /* ===== desktop sim ===== */
+  .desk{position:relative;height:clamp(400px,52vh,560px);border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#1e5bb8,#5aa0e6 60%,#a9d2ff);user-select:none;border:1px solid #2a4a7a}
+  .dicons{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:1}
+  .dicon{width:80px;text-align:center;color:#fff;font-size:.74rem;padding:5px;border-radius:6px;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  .dicon span{display:block;font-size:1.9rem;text-shadow:none}
+  .dicon:hover{background:rgba(255,255,255,.2)}
+  .win{position:absolute;width:52%;height:62%;background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;border:1px solid #9aa8b8;transition:left .2s,top .2s,width .2s,height .2s}
+  .win.pos-left{left:0!important;top:0!important;width:50%;height:calc(100% - 44px);border-radius:0}
+  .win.pos-right{left:50%!important;top:0!important;width:50%;height:calc(100% - 44px);border-radius:0}
+  .win.pos-max{left:0!important;top:0!important;width:100%;height:calc(100% - 44px);border-radius:0}
+  .wt{display:flex;justify-content:space-between;align-items:center;background:#eef1f4;font-size:.82rem;padding-left:10px;height:32px;flex:none;border-radius:8px 8px 0 0;color:#555}
+  .win.act .wt{background:#dbe8f7;color:var(--ink);font-weight:600}
+  .wbtns{display:flex}
+  .wbtns button{width:40px;height:32px;border:0;background:none;cursor:pointer;position:relative;font-size:.85rem}
+  .wbtns button:hover{background:rgba(0,0,0,.08)} .wbtns .cls:hover{background:#c42b1c;color:#fff}
+  .snaplay{display:none;position:absolute;top:32px;right:-40px;background:#fff;padding:8px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.3);gap:4px;width:130px;z-index:20}
+  .maxb:hover .snaplay{display:flex}
+  .snaplay span{flex:1;height:64px;background:#dfe6ee;border-radius:4px;border:1px solid #b8c4d0;display:block}
+  .snaplay span:hover{background:var(--win)}
+  .wb{flex:1;overflow:auto;padding:10px 12px;font-size:.82rem;cursor:default}
+  .wb table{border-collapse:collapse;font-size:.76rem} .wb td{border:1px solid #dde3ea;padding:2px 6px}
+  .fakechat{display:flex;flex-direction:column;gap:5px}
+  .bub{max-width:85%;padding:5px 9px;border-radius:10px;font-size:.8rem}
+  .bub.in{background:#f0f0f0;align-self:flex-start} .bub.out{background:#d9fdd3;align-self:flex-end}
+  .fakenote{width:100%;height:100%;border:0;resize:none;font-family:Consolas,monospace;font-size:.8rem;outline:none}
+  .startmenu{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);width:min(440px,70%);background:rgba(243,246,250,.98);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:14px;z-index:900}
+  .sm-search{background:#fff;border:1px solid #d0d8e2;border-radius:20px;padding:5px 12px;font-size:.8rem;color:#777;margin-bottom:10px}
+  .sm-title{font-size:.78rem;font-weight:700;margin-bottom:6px}
+  .sm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .sm-grid button{border:0;background:none;border-radius:8px;padding:6px 2px;cursor:pointer;font-size:.72rem;font-family:inherit}
+  .sm-grid button span{display:block;font-size:1.6rem}
+  .sm-grid button:hover{background:#dde6f0}
+  .sm-foot{display:flex;justify-content:space-between;border-top:1px solid #d7dee6;margin-top:10px;padding-top:8px;font-size:.8rem}
+  .taskbar{position:absolute;bottom:0;left:0;right:0;height:44px;background:rgba(240,244,250,.95);display:flex;align-items:center;gap:3px;padding:0 8px;justify-content:center;z-index:800;border-top:1px solid #c9d3de}
+  .tbb{width:40px;height:36px;border:0;background:none;border-radius:6px;cursor:pointer;font-size:1.2rem;position:relative}
+  .tbb:hover,.tbb.on{background:#dde6f0}
+  .tbb.open::after{content:"";position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:6px;height:3px;border-radius:3px;background:#8a96a3}
+  .tbb.act::after{width:16px;background:var(--win)}
+  .tbsearch{background:#fff;border:1px solid #d0d8e2;border-radius:20px;padding:3px 14px;font-size:.78rem;color:#777;margin:0 6px}
+  .tray{position:absolute;right:10px;font-size:.78rem;display:flex;gap:6px;align-items:center}
+  .altov{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:950;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff}
+  .altrow{display:flex;gap:10px;background:rgba(30,30,30,.85);padding:14px;border-radius:12px}
+  .altc{width:110px;height:80px;background:#fff;color:var(--ink);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.75rem;border:3px solid transparent}
+  .altc span{font-size:1.8rem}
+  .altc.sel{border-color:#4aa3ff;box-shadow:0 0 0 3px rgba(74,163,255,.4)}
+  .simctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .simctl button{font:inherit;font-size:.9rem;border:1px solid #bfc9d4;background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+  .simctl button:hover{border-color:var(--win);background:var(--win-l)}
+
+  /* ===== quick settings / settings mock ===== */
+  .qs{background:#f3f6fa;border:1px solid #c9d3de;border-radius:12px;padding:12px;max-width:460px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .qs-h{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;margin-bottom:6px}
+  .qs-h span{font-weight:400;font-size:.82rem;color:var(--muted)}
+  .net{background:#fff;border:1px solid #dbe2ea;border-radius:8px;padding:7px 10px;margin:4px 0;cursor:pointer;font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+  .net small{color:var(--muted)} .net:hover{border-color:var(--win)} .net.sel{border-color:var(--win);background:#f2f7fd}
+  .net.subd{margin-left:18px}
+  .netx{width:100%;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:.84rem;cursor:default}
+  .netx input[type=password]{font:inherit;padding:5px 8px;border:1px solid #bfc9d4;border-radius:6px}
+  .netx .btn{align-self:flex-end;padding:4px 14px}
+  .setmock{background:#fff;border:1px solid #c9d3de;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .setmock .h{background:#f3f6fa;padding:8px 14px;font-weight:700;font-size:.88rem;border-bottom:1px solid #dbe2ea}
+  .setrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #eef1f4;font-size:.9rem}
+  .setrow select{font:inherit;font-size:.85rem;padding:4px 8px;border-radius:6px;border:1px solid #bfc9d4;max-width:60%}
+  .tog{width:46px;height:24px;border-radius:20px;border:2px solid #6b7785;background:#fff;position:relative;cursor:pointer;flex:none}
+  .tog::after{content:"";position:absolute;top:3px;left:4px;width:14px;height:14px;border-radius:50%;background:#6b7785;transition:left .15s}
+  .tog.on{background:var(--win);border-color:var(--win)} .tog.on::after{left:24px;background:#fff}
+  .meter{height:16px;background:#e4e9ef;border-radius:10px;overflow:hidden;margin:8px 0}
+  .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3cc07a,#e0a100,#c42b1c);transition:width .08s}
+  video.cam{width:100%;max-width:360px;border-radius:10px;background:#111;aspect-ratio:4/3;display:block;margin-top:8px}
+  .devtest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media (max-width:1000px){.devtest{grid-template-columns:1fr}}
+  .devtest .card{margin:0}
+
+  /* ===== misc ===== */
+  .mock{position:relative;border:1px solid #9aa8b8;border-radius:10px;overflow:hidden;background:#fff;user-select:none}
+  .mockbar{background:#dbe8f7;font-size:.8rem;padding:5px 10px;font-weight:600}
+  .mockin{padding:14px;font-size:.88rem;min-height:180px;background:#f7f9fc}
+  .errbox{background:#fff;border:1px solid #f0b4ae;border-left:5px solid var(--red);border-radius:8px;padding:10px 12px;max-width:340px;margin:10px auto}
+  .shotov{position:absolute;inset:0;background:rgba(0,0,0,.45);cursor:crosshair;z-index:5}
+  .shotov .bar{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#fff;border-radius:8px;padding:4px 12px;font-size:.78rem;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .shotsel{position:absolute;border:2px solid #fff;background:rgba(255,255,255,.15);box-shadow:0 0 0 2px var(--win)}
+  .ticket{border:2px dashed #b9c6d4;border-radius:10px;padding:12px;min-height:110px;background:#fff;outline:none;font-size:.88rem}
+  .ticket:focus{border-color:var(--win);border-style:solid}
+  .toast{position:absolute;right:10px;bottom:10px;background:#1f2a37;color:#fff;font-size:.8rem;padding:8px 12px;border-radius:8px;z-index:6}
+  .lockscr{position:absolute;inset:0;background:linear-gradient(160deg,#16324f,#2d6aa8 60%,#8bbbe8);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;cursor:pointer}
+  .lockscr .tm{font-size:2.6rem;font-weight:300;line-height:1.1}
+  .lockscr input{font:inherit;border:0;border-radius:6px;padding:4px 8px;width:120px;text-align:center;margin-top:6px}
+  .frozen{opacity:.55;filter:grayscale(.6)}
+  .tmwin{position:absolute;right:12px;top:12px;width:min(560px,72%);background:#fff;border:1px solid #9aa8b8;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:6;font-size:.82rem}
+  .tmwin .hd{display:flex;justify-content:space-between;align-items:center;background:#eef1f4;padding:6px 10px;font-weight:600;border-radius:8px 8px 0 0}
+  .tmwin table{width:100%;border-collapse:collapse}
+  .tmwin th,.tmwin td{padding:6px 10px;text-align:left;border-bottom:1px solid #eef1f4}
+  .tmwin th{font-weight:600;color:var(--muted);font-size:.76rem}
+  .tmwin tr.row{cursor:pointer} .tmwin tr.row:hover{background:#f2f7fd} .tmwin tr.row.sel{background:#cfe3fa}
+  .nr{color:var(--red);font-weight:700}
+  .tmwin .ft{display:flex;justify-content:flex-end;padding:8px 10px}
+  .tpl{background:#fff;border:1px solid var(--line);border-left:5px solid var(--win);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.92rem;user-select:text}
+  .chatbox{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+  .chatbox .bub{font-size:.9rem;max-width:85%}
+  .reply{display:flex;gap:8px;margin-top:8px}
+  .reply textarea{flex:1;font:inherit;font-size:.92rem;border:2px solid var(--win);border-radius:10px;padding:8px 10px;resize:none;height:70px}
+  .qz{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .qz .q{font-weight:600;margin-bottom:8px}
+  .qz .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .qz .opts button{font:inherit;border:1px solid #bfc9d4;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+  .qz .opts button.right{background:var(--green-l);border-color:var(--green)}
+  .qz .opts button.wrong{background:var(--red-l);border-color:var(--red)}
+  .qz .fb{font-size:.88rem;margin-top:6px;min-height:1.2em}
+  .clocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  @media (max-width:900px){.clocks{grid-template-columns:repeat(2,1fr)}}
+  .clk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .clk.me{border-color:var(--win);background:var(--win-l)} .clk.cl{border:2px solid #e0a100;background:var(--amber-l)}
+  .clk .c{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .clk small{color:var(--muted);display:block}
+  .clk .greet{font-size:.8rem;color:var(--win-d);font-weight:600}
+  .langind{display:inline-flex;flex-direction:column;align-items:center;background:#eef1f4;border-radius:6px;padding:4px 12px;font-weight:700;font-size:.9rem;line-height:1.2;min-width:70px}
+  .langind small{font-weight:500;font-size:.7rem}
+  .conv{background:#fff;border:2px solid #e0a100;border-radius:12px;padding:14px 16px}
+  .conv .qq{font-size:1.05rem;font-weight:600}
+  .conv input{font:inherit;font-size:1.1rem;width:130px;padding:6px 10px;border:2px solid #bfc9d4;border-radius:8px;text-align:center}
+  .ck label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;margin:6px 0;font-size:.95rem}
+  .ck input{width:20px;height:20px;accent-color:var(--green);flex:none;margin-top:2px}
+  .ck label.on{background:var(--green-l);border-color:var(--green)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:40px 20px 50px}
+</style>
+</head>
+<body class="mode-intake">
+
+<header class="hero">
+  <div class="wrap">
+    <h1>💻 Praktik Dasar Laptop & Windows 10/11 untuk Kerja Remote</h1>
+    <p id="heroSub">👋 Kita kenalan dulu, cek kebutuhan, lalu latihan langsung bagian yang diperlukan saja.</p>
+    <div class="profile" id="heroProfile"></div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap" id="navWrap">
+    <a class="kenal" data-go="intake">👋 Kenalan & Rencana</a>
+    <span id="navMods"></span>
+    <div class="vers">🪟 Versi Windows:
+      <span class="seg" id="verSeg"><button data-v="11" class="on">Windows 11</button><button data-v="10">Windows 10</button></span>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ======================= INTAKE ======================= -->
+<div id="intake">
+  <section>
+    <div class="card">
+      <div class="ihead"><span class="stepnum">1</span><h2>👋 Kenalan</h2></div>
+      <div class="g3">
+        <div class="field"><label class="l">🙂 Nama panggilan</label><input type="text" id="fName" placeholder="Contoh: Rina"></div>
+        <div class="field"><label class="l">🏠 Tinggal di zona waktu</label><div class="pills" data-g="zone"><button class="pill" data-v="WIB">WIB</button><button class="pill" data-v="WITA">WITA</button><button class="pill" data-v="WIT">WIT</button></div></div>
+        <div class="field"><label class="l">🌍 Target negara klien</label><select id="fClient"></select></div>
+        <div class="field"><label class="l">🪟 Windows di laptopnya</label><div class="pills" data-g="win"><button class="pill" data-v="11">Windows 11</button><button class="pill" data-v="10">Windows 10</button><button class="pill" data-v="?">Belum tahu</button></div>
+          <div class="help" id="winHelp" style="display:none">🔎 <b>Cek bareng sekarang:</b> tekan <kbd class="k">⊞ Win</kbd>, ketik <b>winver</b>, tekan <kbd class="k">Enter</kbd>. Jendela yang muncul menyebut <b>Windows 10</b> atau <b>Windows 11</b>.</div></div>
+        <div class="field"><label class="l">🖱️ Biasanya pakai</label><div class="pills" data-g="dev"><button class="pill" data-v="mouse">🖱️ Mouse</button><button class="pill" data-v="touch">👆 Touchpad</button><button class="pill" data-v="both">Keduanya</button></div></div>
+        <div class="field"><label class="l">💻 Seberapa sering pakai laptop</label><div class="pills" data-g="freq"><button class="pill" data-v="baru">🌱 Baru mulai</button><button class="pill" data-v="kadang">Kadang-kadang</button><button class="pill" data-v="sering">Hampir tiap hari</button></div></div>
+        <div class="field" style="grid-column:1/-1"><label class="l">🎒 Perlengkapan yang sudah ada</label>
+          <div class="chk" id="fGear"><label><input type="checkbox" value="headset"> 🎧 Headset dengan mic</label><label><input type="checkbox" value="webcam"> 📷 Kamera (bawaan/eksternal)</label><label><input type="checkbox" value="mouse"> 🖱️ Mouse</label><label><input type="checkbox" value="lan"> 🔌 Kabel LAN</label><label><input type="checkbox" value="wifi"> 📶 Wi-Fi rumah stabil</label></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:6px">
+    <div class="card">
+      <div class="ihead"><span class="stepnum">2</span><h2>🧭 Cek kebutuhan</h2></div>
+      <div class="tip">🧪 Minta peserta <b>langsung mempraktikkan</b> "Cek cepat" di laptopnya. Lancar → <b>✅ Sudah lancar</b> (modul disembunyikan). Ragu atau lama → <b>🤔 Masih ragu</b>. Tidak bisa → <b>❌ Belum bisa</b>.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button class="btn" id="allBelum">❌ Tandai semua "Belum bisa" (untuk pemula total)</button></div>
+      <div id="needs"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:6px">
+    <div class="card">
+      <div class="ihead"><span class="stepnum">3</span><h2>📋 Rencana belajar</h2></div>
+      <div id="planSum" style="margin-bottom:10px"></div>
+      <div class="plan" id="plan"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center">
+        <button class="btn pri big" id="startBtn">▶️ Mulai praktik</button>
+        <button class="btn" id="newBtn">🔄 Peserta baru (kosongkan)</button>
+        <span class="help" style="margin:0">💾 Isian tersimpan otomatis di browser ini.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= MATERI ======================= -->
+<div id="materi">
+
+<section id="hello" style="padding-bottom:0">
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><h2 id="helloT"></h2><div id="helloS" style="color:var(--muted)"></div></div>
+    <button class="btn" data-go="intake">✏️ Ubah rencana</button>
+  </div>
+</section>
+
+<!-- m1 -->
+<section class="mod" id="m1">
+  <div class="modhead"><span class="num"></span><h2>⏻ Menyalakan & Mematikan Laptop</h2><span class="badge"></span><div class="target">🎯 Bisa menyalakan laptop, masuk, lalu memilih Sleep / Restart / Shut down dengan benar.</div></div>
+  <div class="split">
+    <div class="card">
+      <h3>🪜 Langkah kerja</h3>
+      <div class="sub">🟢 Menyalakan</div>
+      <ol class="steps">
+        <li>🔌 Colokkan charger kalau baterai di bawah 20%.</li>
+        <li>⏻ Tekan tombol power <b>sekali</b> (1–2 detik), lalu lepas.</li>
+        <li>🖱️ Muncul layar jam besar (layar kunci): klik atau tekan tombol apa saja.</li>
+        <li>🔑 Ketik PIN/password, tekan <kbd class="k">Enter</kbd>.</li>
+      </ol>
+      <div class="sub">🔴 Mematikan</div>
+      <ol class="steps">
+        <li>💾 Simpan pekerjaan (<kbd class="k">Ctrl</kbd>+<kbd class="k">S</kbd>) dan tutup aplikasi.</li>
+        <li>Klik <i class="winlogo"></i> <b>Start</b> → klik ikon <b>⏻ Power</b>.</li>
+        <li>Pilih sesuai keperluan:<br>💤 <b>Sleep</b>: istirahat sebentar · 🔄 <b>Restart</b>: laptop lemot/error/selesai update · ⏻ <b>Shut down</b>: selesai kerja.</li>
+        <li>⏳ Tunggu layar benar-benar gelap sebelum laptop ditutup.</li>
+      </ol>
+      <div class="warn">⚠️ Tahan tombol power 5–10 detik <b>hanya</b> kalau laptop macet total.</div>
+    </div>
+    <div class="card">
+      <div class="simlabel">🧪 Praktik: nyalakan → masuk → Sleep → bangunkan → Restart → Shut down</div>
+      <div class="laptop">
+        <div class="lscreen" id="pScreen"></div>
+        <div class="lbase"><button class="pbtn" id="pBtn" title="Tombol power">⏻</button></div>
+      </div>
+      <div class="feedback" id="pMsg"></div>
+      <div class="prog"><i id="pProg"></i></div>
+      <ul class="mis" id="pMis"></ul>
+    </div>
+  </div>
+  <div class="real" data-real="Restart laptop lewat Start → ⏻ → Restart|Masuk lagi dengan PIN/password|Pilih Sleep, lalu bangunkan dengan menekan tombol power sekali"></div>
+</section>
+
+<!-- m2 -->
+<section class="mod" id="m2">
+  <div class="modhead"><span class="num"></span><h2>🖱️ Mouse & Touchpad</h2><span class="badge"></span><div class="target">🎯 Bisa klik kiri, klik kanan, klik dua kali, drag, dan scroll tanpa ragu.</div></div>
+  <div class="note dev-touch">👆 <b>Touchpad:</b> pakai ujung jari, jangan ditekan keras. Kalau kursor tidak bergerak, cek tombol touchpad di keyboard (ikon kotak dengan jari).</div>
+  <div class="mp">
+    <div class="mt" id="mt-click"><h4>👈 Klik kiri</h4>
+      <div class="how"><span class="dev-mouse">🖱️ Tekan tombol <b>kiri</b> sekali.</span><span class="dev-touch"><br>👆 Ketuk <b>1 jari</b> sekali.</span></div>
+      <button class="clickme" id="mClick">Klik saya</button><small id="mClickN">Klik 3 kali (0/3)</small></div>
+    <div class="mt" id="mt-right"><h4>👉 Klik kanan</h4>
+      <div class="how"><span class="dev-mouse">🖱️ Tekan tombol <b>kanan</b> sekali.</span><span class="dev-touch"><br>👆 Ketuk <b>2 jari</b> bersamaan.</span></div>
+      <div class="rzone" id="mRight">Klik kanan di sini</div><small>Akan muncul menu</small></div>
+    <div class="mt" id="mt-dbl"><h4>✌️ Klik dua kali</h4>
+      <div class="how"><span class="dev-mouse">🖱️ Klik kiri <b>2x cepat</b>.</span><span class="dev-touch"><br>👆 Ketuk 1 jari <b>2x cepat</b>.</span></div>
+      <div class="fold" id="mFold">📁</div><small id="mFoldT">Buka folder ini</small></div>
+    <div class="mt" id="mt-drag"><h4>✊ Drag (seret)</h4>
+      <div class="how"><span class="dev-mouse">🖱️ Tahan klik kiri, geser, lepas.</span><span class="dev-touch"><br>👆 Tekan touchpad 1 jari, geser dengan jari lain, lalu lepas.</span></div>
+      <div class="dragzone"><div class="dfile" id="mFile"><b>📄</b>Invoice.pdf</div><div class="dtarget" id="mTarget"><b>📁</b>Folder Klien</div></div><small>Seret file ke folder</small></div>
+    <div class="mt" id="mt-scroll"><h4>🔃 Scroll</h4>
+      <div class="how"><span class="dev-mouse">🖱️ Putar roda tengah mouse.</span><span class="dev-touch"><br>👆 Geser <b>2 jari</b> ke atas/bawah.</span></div>
+      <div class="scbox" id="mScroll"></div><small>Scroll sampai email terakhir</small></div>
+  </div>
+  <div class="feedback">🎯 Selesai: <b id="mCount">0</b>/5 &nbsp; <button class="btn" id="mReset">🔄 Ulangi</button></div>
+  <div class="real" data-real="Klik kanan di desktop → pilih Refresh|Buka folder Documents dengan klik dua kali|Buka browser, scroll halaman sampai paling bawah|Blok (drag) satu kalimat di halaman web"></div>
+</section>
+
+<!-- m3 -->
+<section class="mod" id="m3">
+  <div class="modhead"><span class="num"></span><h2>⌨️ Keyboard & Tanda Baca</h2><span class="badge"></span><div class="target">🎯 Bisa mengetik huruf besar, @ . , ?, angka, menghapus salah ketik, dan memakai Caps Lock & Enter.</div></div>
+  <div class="split">
+    <div class="card">
+      <h3>🧪 Praktik: ketik persis seperti contoh</h3>
+      <div id="drills"></div>
+      <div class="prog"><i id="drProg"></i></div>
+    </div>
+    <div class="card">
+      <div class="simlabel">⌨️ Keyboard ini ikut menyala saat kamu mengetik di kotak latihan</div>
+      <div style="font-size:.88rem;margin-bottom:8px">Caps Lock: <span class="capsind" id="capsInd">MATI</span> · <span style="color:var(--muted)">Tombol <span style="background:#fff4dc;padding:0 6px;border-radius:4px">kuning</span> = paling sering dipakai. Klik tombol untuk melihat fungsinya.</span></div>
+      <div class="kb" id="kb"></div>
+      <div class="kinfo" id="kInfo">💡 Tombol yang ditekan akan dijelaskan di sini.</div>
+    </div>
+  </div>
+  <div class="real" data-real="Buka Notepad (⊞ Win → ketik notepad → Enter), ketik alamat email sendiri|Ketik: Are you available tomorrow?|Nyalakan lalu matikan Caps Lock, perhatikan lampunya"></div>
+</section>
+
+<!-- m4 -->
+<section class="mod" id="m4">
+  <div class="modhead"><span class="num"></span><h2>✍️ Mengetik Kalimat Bahasa Inggris ke Klien</h2><span class="badge"></span><div class="target">🎯 Bisa mengetik kalimat kerja berbahasa Inggris dengan rapi: huruf besar, koma, titik, tanda tanya.</div></div>
+  <div class="split" style="grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr)">
+    <div class="card"><h3>📋 Pilih kalimat</h3><div class="sentlist" id="sentList"></div></div>
+    <div class="card">
+      <div class="simlabel">🎯 Ketik kalimat ini (hijau = benar, merah = salah)</div>
+      <div class="target-t" id="tTarget"></div>
+      <div style="color:var(--muted);font-size:.9rem;margin-top:6px" id="tMean"></div>
+      <input class="tin" id="tIn" autocomplete="off" spellcheck="false" placeholder="⌨️ Ketik di sini...">
+      <div class="hint" id="tHint"></div>
+      <div class="stats"><div>🎯 Ketepatan<b id="tAcc">-</b></div><div>⚡ Kecepatan<b id="tWpm">-</b></div><div>✅ Selesai<b id="tDone">0</b></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px"><button class="btn" id="tReset">🔄 Ulangi</button><button class="btn pri" id="tNext">Kalimat berikutnya ➜</button></div>
+    </div>
+  </div>
+  <div class="real" data-real="Buka Notepad, ketik 3 kalimat dari latihan ini|Simpan dengan Ctrl + S, beri nama: Template Email|Tutup Notepad, lalu buka lagi file-nya dari folder Documents"></div>
+</section>
+
+<!-- m5 -->
+<section class="mod" id="m5">
+  <div class="modhead"><span class="num"></span><h2>🪟 Membuka & Menutup Aplikasi</h2><span class="badge"></span><div class="target">🎯 Bisa membuka aplikasi dari Start, taskbar, desktop, dan pencarian; memakai minimize, maximize, close.</div></div>
+  <div class="split">
+    <div class="card">
+      <h3>🪜 Langkah kerja</h3>
+      <div class="sub">▶️ Membuka aplikasi (pilih salah satu)</div>
+      <ol class="steps">
+        <li>Klik ikonnya di <b>taskbar</b> (bilah bawah layar) 1x.</li>
+        <li>Klik <i class="winlogo"></i> <b>Start</b> <span class="w11">(tengah taskbar)</span><span class="w10">(pojok kiri bawah)</span> → klik aplikasi.</li>
+        <li>Klik <b>dua kali</b> ikon aplikasi di desktop.</li>
+        <li>Tekan <kbd class="k">⊞ Win</kbd> → ketik nama aplikasi → <kbd class="k">Enter</kbd>. ⭐ Cara tercepat.</li>
+      </ol>
+      <div class="sub">🔘 Tombol pojok kanan atas jendela</div>
+      <ol class="steps">
+        <li><kbd class="k">─</kbd> Minimize: sembunyikan ke taskbar. Munculkan lagi dengan klik ikonnya di taskbar.</li>
+        <li><kbd class="k">▢</kbd> Maximize: penuh layar. Klik lagi untuk kembali.</li>
+        <li><kbd class="k" style="background:#c42b1c;color:#fff">✕</kbd> Close: tutup aplikasi.</li>
+      </ol>
+      <div class="note">🔔 Email, chat, dan kalender klien cukup di-<b>minimize</b>, jangan di-close, supaya notifikasi tetap masuk.</div>
+      <div class="simlabel" style="margin-top:12px">🎯 Misi</div>
+      <div class="prog"><i id="d1Prog"></i></div>
+      <ul class="mis" id="d1Mis"></ul>
+    </div>
+    <div>
+      <div class="simlabel">🧪 Praktik di simulasi Windows (bisa diklik)</div>
+      <div class="desk" id="desk1"></div>
+      <div class="feedback" id="d1Msg"></div>
+    </div>
+  </div>
+  <div class="real" data-real="Buka Notepad dari Start Menu, lalu tutup (✕)|Buka File Explorer dari taskbar, minimize, lalu munculkan lagi|Tekan ⊞ Win, ketik calculator, tekan Enter"></div>
+</section>
+
+<!-- m6 -->
+<section class="mod" id="m6">
+  <div class="modhead"><span class="num"></span><h2>📶 Wi-Fi, 🎧 Headset, 🎙️ Mikrofon, 📷 Kamera</h2><span class="badge"></span><div class="target">🎯 Bisa menyambung Wi-Fi dan memastikan headset, mic, dan kamera siap sebelum meeting dengan klien.</div></div>
+  <div class="split">
+    <div class="card">
+      <h3>🪜 Langkah kerja</h3>
+      <div class="sub">📶 Wi-Fi</div>
+      <div class="w11"><ol class="steps"><li>Klik ikon <b>📶 🔊 🔋</b> di pojok kanan bawah (atau <kbd class="k">⊞ Win</kbd>+<kbd class="k">A</kbd>).</li><li>Klik <b>›</b> di sebelah tombol Wi-Fi → pilih nama Wi-Fi → <b>Connect</b>.</li><li>Ketik password → <b>Next</b> → tunggu <b>Connected</b> ✅.</li></ol></div>
+      <div class="w10"><ol class="steps"><li>Klik ikon <b>📶</b> di pojok kanan bawah taskbar.</li><li>Pilih nama Wi-Fi → <b>Connect</b>.</li><li>Ketik password → <b>Next</b> → tunggu <b>Connected, secured</b> ✅.</li></ol></div>
+      <div class="sub">🎧 Headset (suara keluar)</div>
+      <div class="w11"><ol class="steps"><li>Colokkan headset / sambungkan Bluetooth.</li><li>Klik 🔊 di taskbar → klik <b>›</b> di sebelah slider volume → pilih headset.</li></ol></div>
+      <div class="w10"><ol class="steps"><li>Colokkan headset / sambungkan Bluetooth.</li><li>Klik 🔊 di taskbar → klik nama perangkat di atas slider → pilih headset.</li></ol></div>
+      <div class="sub">🎙️ Mikrofon</div>
+      <div class="path"><span>⊞ Win + I</span><i>›</i><span>System</span><i>›</i><span>Sound</span><i>›</i><span>Input</span></div>
+      <ol class="steps"><li>Pilih mikrofon <b>headset</b>.</li><li>Bicara, lihat garis/bar bergerak. <span class="w11">(Klik nama mic → <b>Start test</b>.)</span><span class="w10">(Lihat bar <b>Test your microphone</b>.)</span></li></ol>
+      <div class="sub">📷 Kamera</div>
+      <div class="w11"><div class="path"><span>⊞ Win + I</span><i>›</i><span>Privacy & security</span><i>›</i><span>Camera</span></div><ol class="steps"><li>Nyalakan <b>Camera access</b> dan <b>Let apps access your camera</b>.</li></ol></div>
+      <div class="w10"><div class="path"><span>⊞ Win + I</span><i>›</i><span>Privacy</span><i>›</i><span>Camera</span></div><ol class="steps"><li>Nyalakan <b>Allow access to the camera</b> dan <b>Allow apps to access your camera</b>.</li></ol></div>
+      <div class="note">🎛️ Di Zoom / Google Meet / Teams, pilih headset juga di pengaturan audio aplikasinya.</div>
+      <div class="note" id="noHeadset" style="display:none">🎧 Belum punya headset? Sementara bisa pakai <b>earphone HP berkabel yang ada mic-nya</b>.</div>
+    </div>
+    <div class="card">
+      <div class="simlabel">🧪 Praktik 1: sambungkan Wi-Fi & pilih headset</div>
+      <div id="wfBox"></div>
+      <div class="help">🔑 Password <b>WiFi_Rumah</b> (lihat stiker di router): <b>remote2026</b></div>
+      <div class="feedback" id="wfMsg">👉 Klik <b>WiFi_Rumah</b>.</div>
+      <div class="prog"><i id="wfProg"></i></div>
+      <ul class="mis" id="wfMis"></ul>
+    </div>
+  </div>
+  <div class="simlabel" style="margin-top:16px">🧪 Praktik 2: tes perangkat ASLI di laptop ini (browser akan minta izin → klik Allow / Izinkan)</div>
+  <div class="devtest">
+    <div class="card"><h3>🔊 Tes suara headset</h3><button class="btn pri" id="spkBtn">▶️ Putar bunyi "ding-dong"</button><div class="feedback" id="spkMsg">Pasang headset dulu, lalu klik tombol.</div></div>
+    <div class="card"><h3>🎙️ Tes mikrofon</h3><button class="btn pri" id="micBtn">🎙️ Mulai tes</button> <button class="btn" id="micStop">⏹️ Stop</button><div class="meter"><i id="micBar"></i></div><div class="feedback" id="micMsg">Klik "Mulai tes", lalu ucapkan: <i>"Hello, can you hear me?"</i></div></div>
+    <div class="card"><h3>📷 Tes kamera</h3><button class="btn pri" id="camBtn">📷 Nyalakan kamera</button> <button class="btn" id="camStop">⏹️ Matikan</button><video class="cam" id="camV" autoplay playsinline muted></video><div class="feedback" id="camMsg">Pastikan wajah terlihat jelas dan cukup terang 💡.</div></div>
+  </div>
+  <div class="real" data-real="Sambungkan laptop ke Wi-Fi rumah|Pilih headset sebagai suara keluar (Output) dan mic (Input)|Tes headset, mikrofon, dan kamera dengan tombol di atas"></div>
+</section>
+
+<!-- m7 -->
+<section class="mod" id="m7">
+  <div class="modhead"><span class="num"></span><h2>🕒 Zona Waktu & ⌨️ Keyboard Bahasa Inggris</h2><span class="badge"></span><div class="target">🎯 Bisa mengatur jam laptop, menghitung jam di negara klien, dan memakai keyboard English (US).</div></div>
+  <div class="g2">
+    <div class="card" style="margin:0">
+      <h3>🪜 Mengatur zona waktu</h3>
+      <div class="w11"><div class="path"><span>⊞ Win + I</span><i>›</i><span>Time & language</span><i>›</i><span>Date & time</span></div></div>
+      <div class="w10"><div class="path"><span>⊞ Win + I</span><i>›</i><span>Time & Language</span><i>›</i><span>Date & time</span></div></div>
+      <ol class="steps">
+        <li>Nyalakan <b>Set time zone automatically</b>, <b>atau</b> pilih manual di <b>Time zone</b>: <span id="tzTargetTxt"></span></li>
+        <li>Klik <b>Sync now</b>.</li>
+        <li>🌍 Tambah jam klien: <b><span class="w11">Additional clocks</span><span class="w10">Add clocks for different time zones</span></b> → centang <b>Show this clock</b> → pilih zona klien → OK.</li>
+      </ol>
+      <div class="simlabel">🧪 Praktik</div>
+      <div class="setmock">
+        <div class="h">⚙️ Settings › <span class="w11">Time & language</span><span class="w10">Time & Language</span> › Date & time</div>
+        <div class="setrow"><span>Set time zone automatically</span><button class="tog" id="tzAuto"></button></div>
+        <div class="setrow"><span>Time zone</span><select id="tzSel"></select></div>
+        <div class="setrow"><span>Sync your clock</span><button class="btn" id="tzSync">Sync now</button></div>
+      </div>
+      <div class="feedback" id="tzMsg"></div>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>🪜 Keyboard English (US)</h3>
+      <div class="w11"><div class="path"><span>⊞ Win + I</span><i>›</i><span>Time & language</span><i>›</i><span>Language & region</span></div></div>
+      <div class="w10"><div class="path"><span>⊞ Win + I</span><i>›</i><span>Time & Language</span><i>›</i><span>Language</span></div></div>
+      <ol class="steps">
+        <li>Klik <b>Add a language</b> → pilih <b>English (United States)</b> → Next → Install.</li>
+        <li>Ganti bahasa keyboard: <kbd class="k">⊞ Win</kbd>+<kbd class="k">Space</kbd> (atau klik <b>ENG/IND</b> di taskbar).</li>
+        <li>Tes: tekan <kbd class="k">Shift</kbd>+<kbd class="k">2</kbd>. Harus keluar <b>@</b>. Kalau keluar <b>"</b>, layout-nya UK → ganti ke US.</li>
+      </ol>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-top:6px">
+        <div><div class="simlabel">🧪 Tes layout (keyboard asli)</div><input class="tin" id="atTest" style="width:240px;margin:0;font-size:1rem" placeholder="Tekan Shift + 2 di sini"></div>
+        <div><div class="simlabel">🔀 Simulasi ganti bahasa</div><div style="display:flex;gap:8px;align-items:center"><span class="langind" id="langInd">ENG<small>US</small></span><button class="btn" id="langBtn">⊞ Win + Space</button></div></div>
+      </div>
+      <div class="feedback" id="atMsg">⌨️ Ketik <b>Shift + 2</b> di kotak tes.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🧪 Praktik: menghitung jam meeting dengan klien</h3>
+    <div class="clocks" id="clocks"></div>
+    <div class="conv" style="margin-top:14px">
+      <div class="qq" id="cvQ"></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">Jawaban: <input id="cvIn" placeholder="contoh 21.00"><span id="cvZone" style="font-weight:700"></span><button class="btn pri" id="cvCheck">Cek</button><button class="btn" id="cvNew">🎲 Soal lain</button></div>
+      <div class="feedback" id="cvMsg">🪜 Caranya: lihat jam dunia di atas → hitung selisih jam → tambah atau kurangi. Cara cepat di dunia nyata: ketik di Google <i>"London time"</i>.</div>
+    </div>
+  </div>
+  <div class="real" data-real="Cek zona waktu di Settings sudah benar, klik Sync now|Tambahkan jam negara klien (Additional clocks), lalu arahkan mouse ke jam di taskbar|Tambah keyboard English (US), coba ⊞ Win + Space, lalu tes Shift + 2"></div>
+</section>
+
+<!-- m8 -->
+<section class="mod" id="m8">
+  <div class="modhead"><span class="num"></span><h2>🧩 Dua Aplikasi Berdampingan & Pindah Jendela</h2><span class="badge"></span><div class="target">🎯 Bisa menaruh email dan kalender/spreadsheet kiri-kanan (Snap) dan berpindah cepat dengan Alt+Tab.</div></div>
+  <div class="split">
+    <div class="card">
+      <h3>🪜 Langkah kerja</h3>
+      <div class="sub">⬅️➡️ Snap dengan keyboard</div>
+      <ol class="steps"><li>Klik jendela pertama (misal email).</li><li>Tekan <kbd class="k">⊞ Win</kbd>+<kbd class="k">←</kbd>. Jendela menempel di kiri.</li><li>Di sisi kanan muncul pilihan jendela lain → klik kalender/spreadsheet.</li></ol>
+      <div class="sub">🖱️ Snap dengan mouse</div>
+      <ol class="steps"><li>Tahan klik di bagian atas jendela → seret ke tepi kiri/kanan layar → lepas.</li><li class="w11">Atau arahkan mouse ke tombol <kbd class="k">▢</kbd> → pilih kotak kiri/kanan (Snap Layouts).</li></ol>
+      <div class="sub">🔀 Alt + Tab</div>
+      <ol class="steps"><li><b>Tahan</b> <kbd class="k">Alt</kbd>, tekan <kbd class="k">Tab</kbd> berulang sampai jendela yang dituju terpilih.</li><li><b>Lepas</b> Alt.</li></ol>
+      <div class="simlabel" style="margin-top:10px">🎯 Misi</div>
+      <div class="prog"><i id="d2Prog"></i></div>
+      <ul class="mis" id="d2Mis"></ul>
+    </div>
+    <div>
+      <div class="simlabel">🧪 Praktik: tombol di bawah = shortcut untuk jendela yang aktif</div>
+      <div class="simctl">
+        <button data-k="left"><i class="winlogo"></i> Win + ←</button>
+        <button data-k="right"><i class="winlogo"></i> Win + →</button>
+        <button data-k="up"><i class="winlogo"></i> Win + ↑</button>
+        <button data-k="alttab">Alt + Tab 🔀 (klik beberapa kali cepat)</button>
+      </div>
+      <div class="desk" id="desk2"></div>
+      <div class="feedback" id="d2Msg"></div>
+    </div>
+  </div>
+  <div class="real" data-real="Buka browser dan Notepad, taruh kiri-kanan dengan ⊞ Win + ← dan ⊞ Win + →|Pindah antar jendela dengan Alt + Tab|Kembalikan jendela ke penuh layar dengan ⊞ Win + ↑"></div>
+</section>
+
+<!-- m9 -->
+<section class="mod" id="m9">
+  <div class="modhead"><span class="num"></span><h2>⚡ Shortcut Kerja</h2><span class="badge"></span><div class="target">🎯 Bisa memakai template balasan (Ctrl+C/Ctrl+V), screenshot (Win+Shift+S), dan kunci layar (Win+L).</div></div>
+  <div class="card">
+    <h3>🧪 Praktik 1: balas email klien pakai template</h3>
+    <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div>
+        <ol class="steps">
+          <li>✊ Blok kalimat template (tahan klik, seret dari awal sampai akhir).</li>
+          <li>📋 Tekan <kbd class="k">Ctrl</kbd>+<kbd class="k">C</kbd>.</li>
+          <li>👆 Klik kotak balasan → tekan <kbd class="k">Ctrl</kbd>+<kbd class="k">V</kbd>.</li>
+          <li>✏️ Ganti <b>[Name]</b> dengan nama klien.</li>
+          <li>📤 Klik <b>Send</b> (atau <kbd class="k">Enter</kbd>).</li>
+        </ol>
+        <div class="tpl">Hi [Name], thank you for your email. I will check this and get back to you today.</div>
+        <div class="tpl">Hi [Name], I have scheduled the call for Monday at 10 AM. Please let me know if that works for you.</div>
+        <div class="tpl">Hi [Name], please find the file attached. Let me know if you need anything else.</div>
+        <div class="prog"><i id="cpProg"></i></div>
+        <ul class="mis" id="cpMis"></ul>
+      </div>
+      <div>
+        <div class="simlabel">✉️ Email masuk</div>
+        <div class="chatbox" id="cpChat"><div class="bub in">📩 <b>Michael Brown</b>: Hi, could you please schedule a call with our team next Monday?</div></div>
+        <div class="reply"><textarea id="cpReply" placeholder="Klik di sini lalu tekan Ctrl + V ..."></textarea><button class="btn pri" id="cpSend">Send ➤</button></div>
+        <div class="feedback" id="cpMsg">👈 Mulai dengan memblok template kedua (soal jadwal call).</div>
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card" style="margin:0">
+      <h3>🧪 Praktik 2: screenshot masalah (Win+Shift+S)</h3>
+      <ol class="steps"><li>Tekan <kbd class="k">⊞ Win</kbd>+<kbd class="k">Shift</kbd>+<kbd class="k">S</kbd> → layar meredup.</li><li>Seret kotak di bagian yang mau difoto → otomatis tersalin.</li><li>Klik kolom pesan → <kbd class="k">Ctrl</kbd>+<kbd class="k">V</kbd>.</li></ol>
+      <div class="mock" id="shotMock">
+        <div class="mockbar">🌐 Client Portal · Upload Documents</div>
+        <div class="mockin">
+          <div style="color:var(--muted);font-size:.8rem">Folder: Client_Reports_December</div>
+          <div class="errbox"><b style="color:var(--red)">❌ Upload failed</b><br>File size exceeds the 10 MB limit.</div>
+          <div style="color:var(--muted);font-size:.8rem;text-align:center">Report_Q4_final.pdf · 14.2 MB</div>
+        </div>
+      </div>
+      <div class="simctl"><button id="shotBtn"><i class="winlogo"></i> Win + Shift + S</button></div>
+      <div class="simlabel">✉️ Pesan ke klien (klik, lalu tekan Ctrl+V)</div>
+      <div class="ticket" id="ticket" tabindex="0">Hi Michael, the upload failed. Please see the screenshot:<br></div>
+      <div class="feedback" id="shotMsg">👉 Tekan tombol <b>Win + Shift + S</b> di atas.</div>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>🧪 Praktik 3: kunci layar (Win+L)</h3>
+      <ol class="steps"><li>Mau meninggalkan laptop? Tekan <kbd class="k">⊞ Win</kbd>+<kbd class="k">L</kbd>.</li><li>Kembali: klik layar → masukkan PIN.</li></ol>
+      <div class="mock">
+        <div class="mockbar">📁 Data klien</div>
+        <div class="mockin" style="position:relative">
+          <b>👤 Michael Brown</b> · Brown & Co. Ltd<br>📧 michael@brownco.com<br>📱 +44 7700 900123<br>🧾 Invoice #2291 · $1,250 (unpaid)<br>🔐 Login portal klien: tersimpan
+          <div id="lockWrap"></div>
+        </div>
+      </div>
+      <div class="simctl"><button id="lockBtn"><i class="winlogo"></i> Win + L</button></div>
+      <div class="feedback" id="lockMsg">🚶 Kamu mau ambil minum, layar sedang menampilkan data klien. Kunci layar dulu.</div>
+    </div>
+  </div>
+  <h3 style="margin-top:20px">🧠 Uji cepat: shortcut mana yang dipakai?</h3>
+  <div class="g3" id="quiz"></div>
+  <div class="feedback" id="qScore">🏅 Skor: 0/6</div>
+  <div class="real" data-real="Salin satu kalimat dari Notepad (Ctrl + C), tempel ke kolom email/chat (Ctrl + V)|Screenshot sebagian layar (⊞ Win + Shift + S), tempel ke chat/email|Kunci layar dengan ⊞ Win + L, lalu buka lagi dengan PIN"></div>
+</section>
+
+<!-- m10 -->
+<section class="mod" id="m10">
+  <div class="modhead"><span class="num"></span><h2>🆘 Aplikasi Macet (Task Manager)</h2><span class="badge"></span><div class="target">🎯 Bisa menutup aplikasi yang "Not Responding" tanpa mematikan laptop.</div></div>
+  <div class="split">
+    <div class="card">
+      <h3>🪜 Langkah kerja</h3>
+      <ol class="steps">
+        <li>⏳ Tunggu 10–30 detik dulu.</li>
+        <li>Tekan <kbd class="k">Ctrl</kbd>+<kbd class="k">Shift</kbd>+<kbd class="k">Esc</kbd> → Task Manager terbuka.<br><small style="color:var(--muted)">Alternatif: <kbd class="k">Ctrl</kbd>+<kbd class="k">Alt</kbd>+<kbd class="k">Del</kbd> → Task Manager.</small></li>
+        <li>Di tab <b>Processes</b>, klik aplikasi berstatus <span class="nr">Not responding</span>.</li>
+        <li>Klik <b>End task</b>.</li>
+        <li>🔄 Buka lagi aplikasinya. Kabari klien kalau sempat terputus: <i>"Sorry, I had a technical issue. I'm back now."</i></li>
+        <li>Masih macet semua? <b>Restart</b> laptop.</li>
+      </ol>
+      <div class="warn">⚠️ Jangan End task aplikasi yang statusnya normal: pekerjaan di dalamnya bisa hilang.</div>
+      <div class="simlabel">🎯 Misi</div>
+      <div class="prog"><i id="tmProg"></i></div>
+      <ul class="mis" id="tmMis"></ul>
+    </div>
+    <div class="card">
+      <div class="simlabel">🧪 Praktik: Zoom macet 2 menit sebelum meeting dengan klien</div>
+      <div class="mock" style="height:clamp(340px,44vh,460px)">
+        <div class="minidesk"></div>
+        <div id="tmScreen" style="position:absolute;inset:0"></div>
+      </div>
+      <div class="simctl"><button id="tmOpen">Ctrl + Shift + Esc</button></div>
+      <div class="feedback" id="tmMsg">😱 Zoom tidak bisa diklik. Tekan <b>Ctrl + Shift + Esc</b>.</div>
+    </div>
+  </div>
+  <div class="real" data-real="Buka Task Manager dengan Ctrl + Shift + Esc|Di tab Processes, temukan browser yang sedang dibuka (lihat saja, jangan di-End task)|Tutup Task Manager (✕)"></div>
+</section>
+
+<!-- checklist -->
+<section id="mck">
+  <div class="modhead"><span class="num">✅</span><h2>Checklist Sebelum Mulai Kerja</h2><div class="target">☕ Centang satu per satu sebelum mulai jam kerja dengan klien.</div></div>
+  <div class="card">
+    <div class="prog"><i id="ckProg"></i></div>
+    <div class="g2 ck" id="ck"></div>
+    <div class="feedback" id="ckMsg"></div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>💻 Praktik Dasar Laptop & Windows 10/11 untuk Kerja Remote</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const nowHM = () => new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+const nowDate = () => new Date().toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long'});
+function missions(listEl, progEl, items, done) {
+  listEl.innerHTML = items.map(([k, t]) => `<li class="${done.has(k) ? 'done' : ''}">${done.has(k) ? '✅' : '⬜'} ${t}</li>`).join('');
+  progEl.style.width = (100 * items.filter(([k]) => done.has(k)).length / items.length) + '%';
+}
+
+/* ======================= INTAKE ======================= */
+const MODS = [
+  {id:'m1', ic:'⏻', t:'Menyalakan & mematikan laptop', c:'Menyalakan, masuk dengan PIN, Sleep, Restart, Shut down', q:'Minta peserta me-<b>Restart</b> laptopnya, lalu masuk lagi.'},
+  {id:'m2', ic:'🖱️', t:'Mouse & touchpad', c:'Klik kiri, klik kanan, klik dua kali, drag, scroll', q:'Minta <b>klik kanan</b> di desktop → Refresh, lalu buka satu folder dengan klik dua kali.'},
+  {id:'m3', ic:'⌨️', t:'Keyboard & tanda baca', c:'Huruf besar, @ . , ?, angka, Backspace, Caps Lock, Enter', q:'Minta mengetik alamat <b>email-nya sendiri</b> di Notepad.'},
+  {id:'m4', ic:'✍️', t:'Mengetik kalimat bahasa Inggris', c:'Mengetik kalimat kerja ke klien dengan rapi', q:'Minta mengetik: <i>Hi, thank you for your email.</i>'},
+  {id:'m5', ic:'🪟', t:'Membuka & menutup aplikasi', c:'Start Menu, taskbar, desktop, pencarian; minimize, maximize, close', q:'Minta membuka <b>Notepad</b> lalu menutupnya.'},
+  {id:'m6', ic:'📶', t:'Wi-Fi, headset, mikrofon, kamera', c:'Menyambung Wi-Fi, memilih headset, tes mic & kamera', q:'Minta menyambung Wi-Fi dan memilih headset sebagai suara keluar.'},
+  {id:'m7', ic:'🕒', t:'Zona waktu & keyboard Inggris', c:'Mengatur jam, menghitung jam klien, keyboard English (US)', q:'Tanya: <b>jam berapa sekarang di negara klien?</b> Boleh cari cara sendiri.'},
+  {id:'m8', ic:'🧩', t:'Dua aplikasi berdampingan & Alt+Tab', c:'Snap kiri-kanan, pindah jendela', q:'Minta menaruh browser & Notepad <b>kiri-kanan</b>.'},
+  {id:'m9', ic:'⚡', t:'Shortcut kerja', c:'Ctrl+C/Ctrl+V, Win+Shift+S, Win+L', q:'Minta screenshot <b>sebagian layar</b> lalu tempel ke chat.'},
+  {id:'m10', ic:'🆘', t:'Aplikasi macet (Task Manager)', c:'Menutup aplikasi "Not Responding"', q:'Minta membuka <b>Task Manager</b>.'}
+];
+const CLIENTS = [
+  ['', '🤷 Belum tahu', ''],
+  ['us-ny', '🇺🇸 Amerika Serikat (New York)', 'America/New_York'],
+  ['us-la', '🇺🇸 Amerika Serikat (Los Angeles)', 'America/Los_Angeles'],
+  ['uk', '🇬🇧 Inggris (London)', 'Europe/London'],
+  ['au', '🇦🇺 Australia (Sydney)', 'Australia/Sydney'],
+  ['ca', '🇨🇦 Kanada (Toronto)', 'America/Toronto'],
+  ['nl', '🇳🇱 Belanda (Amsterdam)', 'Europe/Amsterdam'],
+  ['de', '🇩🇪 Jerman (Berlin)', 'Europe/Berlin'],
+  ['ae', '🇦🇪 Uni Emirat Arab (Dubai)', 'Asia/Dubai'],
+  ['sg', '🇸🇬 Singapura', 'Asia/Singapore']
+];
+const RATE = {ok:['✅ Sudah lancar','b-ok'], ragu:['🤔 Masih ragu','b-ragu'], belum:['❌ Belum bisa','b-belum']};
+const KEY = 'praktikWindowsRemote_v1';
+let S = {name:'', zone:'WIB', client:'', win:'11', dev:'both', freq:'', gear:[], rate:{}, inc:{}};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = Object.assign(S, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+$('#fClient').innerHTML = CLIENTS.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('');
+$('#needs').innerHTML = MODS.map(m => `<div class="need" data-m="${m.id}">
+  <div><div class="t"><span>${m.ic}</span>${m.t}</div><div class="c">Bisa: ${m.c}</div></div>
+  <div class="q">🧪 <b>Cek cepat:</b> ${m.q}</div>
+  <div class="rate">${Object.entries(RATE).map(([k, v]) => `<button data-r="${k}">${v[0]}</button>`).join('')}</div></div>`).join('');
+
+const included = id => S.inc[id] !== undefined ? S.inc[id] : S.rate[id] !== 'ok';
+function applyProfile() {
+  document.body.classList.toggle('v10', S.win === '10');
+  document.querySelectorAll('#verSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === (S.win === '10' ? '10' : '11')));
+  document.body.classList.remove('d-mouse', 'd-touch');
+  if (S.dev === 'mouse') document.body.classList.add('d-mouse');
+  if (S.dev === 'touch') document.body.classList.add('d-touch');
+  $('#noHeadset').style.display = S.gear.includes('headset') ? 'none' : '';
+}
+function renderIntake() {
+  $('#fName').value = S.name;
+  $('#fClient').value = S.client;
+  document.querySelectorAll('.pills').forEach(g => g.querySelectorAll('.pill').forEach(p => p.classList.toggle('on', S[g.dataset.g] === p.dataset.v)));
+  $('#winHelp').style.display = S.win === '?' ? '' : 'none';
+  document.querySelectorAll('#fGear input').forEach(i => i.checked = S.gear.includes(i.value));
+  document.querySelectorAll('.need').forEach(n => n.querySelectorAll('.rate button').forEach(b => b.classList.toggle('on', S.rate[n.dataset.m] === b.dataset.r)));
+  renderPlan(); applyProfile();
+}
+function renderPlan() {
+  const inc = MODS.filter(m => included(m.id));
+  const rated = Object.keys(S.rate).length;
+  $('#planSum').innerHTML = `📌 <b>${inc.length} dari ${MODS.length} modul</b> akan dipraktikkan${S.name ? ' bersama <b>' + S.name + '</b>' : ''}. ${rated < MODS.length ? `<span style="color:var(--muted)">(${MODS.length - rated} modul belum dicek, otomatis ikut ditampilkan)</span>` : ''} Centang/hapus centang untuk mengubah.`;
+  $('#plan').innerHTML = MODS.map(m => { const r = S.rate[m.id]; const on = included(m.id);
+    return `<label class="${on ? 'on' : ''}"><input type="checkbox" data-m="${m.id}" ${on ? 'checked' : ''}> ${m.ic} ${m.t}<span class="badge ${r ? RATE[r][1] : 'b-na'}">${r ? RATE[r][0] : 'Belum dicek'}</span></label>`; }).join('');
+}
+$('#fName').oninput = e => { S.name = e.target.value.trim(); save(); renderPlan(); };
+$('#fClient').onchange = e => { S.client = e.target.value; save(); };
+document.querySelectorAll('.pills').forEach(g => g.addEventListener('click', e => { const p = e.target.closest('.pill'); if (!p) return; S[g.dataset.g] = p.dataset.v; save(); renderIntake(); }));
+$('#fGear').onchange = () => { S.gear = [...document.querySelectorAll('#fGear input:checked')].map(i => i.value); save(); applyProfile(); };
+$('#needs').addEventListener('click', e => { const b = e.target.closest('.rate button'); if (!b) return; const id = b.closest('.need').dataset.m; S.rate[id] = b.dataset.r; delete S.inc[id]; save(); renderIntake(); });
+$('#plan').addEventListener('change', e => { S.inc[e.target.dataset.m] = e.target.checked; save(); renderPlan(); });
+$('#allBelum').onclick = () => { MODS.forEach(m => S.rate[m.id] = 'belum'); S.inc = {}; save(); renderIntake(); };
+$('#newBtn').onclick = () => { if (!confirmNew()) return; S = {name:'', zone:'WIB', client:'', win:'11', dev:'both', freq:'', gear:[], rate:{}, inc:{}}; save(); renderIntake(); window.scrollTo(0, 0); };
+function confirmNew() { const b = $('#newBtn'); if (b.dataset.sure) { delete b.dataset.sure; b.textContent = '🔄 Peserta baru (kosongkan)'; return true; } b.dataset.sure = 1; b.textContent = '⚠️ Klik sekali lagi untuk mengosongkan'; setTimeout(() => { delete b.dataset.sure; b.textContent = '🔄 Peserta baru (kosongkan)'; }, 3000); return false; }
+
+function startMateri() {
+  applyProfile();
+  const inc = MODS.filter(m => included(m.id));
+  let n = 0;
+  MODS.forEach(m => { const sec = $('#' + m.id), on = included(m.id); sec.style.display = on ? '' : 'none';
+    if (on) { sec.querySelector('.num').textContent = ++n; const r = S.rate[m.id]; const bd = sec.querySelector('.badge'); bd.className = 'badge ' + (r ? RATE[r][1] : 'b-na'); bd.textContent = r ? RATE[r][0] : 'Belum dicek'; } });
+  $('#navMods').innerHTML = inc.map((m, i) => `<a class="mlink" href="#${m.id}">${m.ic} ${i + 1}</a>`).join('') + '<a class="mlink" href="#mck">✅ Checklist</a>';
+  $('#helloT').textContent = `${S.name ? 'Halo, ' + S.name + '!' : 'Halo!'} 👋 Hari ini kita praktik ${inc.length} modul`;
+  $('#helloS').innerHTML = inc.map(m => `${m.ic} ${m.t}`).join(' · ') || 'Tidak ada modul dipilih. Klik "Ubah rencana".';
+  const cl = CLIENTS.find(c => c[0] === S.client);
+  $('#heroProfile').innerHTML = [S.name && '🙂 ' + S.name, '🏠 ' + S.zone, cl && cl[0] && '🌍 Klien: ' + cl[1], S.win !== '?' && '🪟 Windows ' + S.win, {mouse:'🖱️ Mouse', touch:'👆 Touchpad', both:'🖱️👆 Mouse & touchpad'}[S.dev]].filter(Boolean).map(x => `<span>${x}</span>`).join('');
+  document.body.className = document.body.className.replace('mode-intake', 'mode-materi');
+  if (!document.body.classList.contains('mode-materi')) document.body.classList.add('mode-materi');
+  buildSentences(); tRender(); tzInit(); clocks(); newQ(); window.scrollTo(0, 0);
+}
+function goIntake() { document.body.classList.remove('mode-materi'); document.body.classList.add('mode-intake'); $('#heroProfile').innerHTML = ''; renderIntake(); window.scrollTo(0, 0); }
+$('#startBtn').onclick = startMateri;
+document.addEventListener('click', e => { const g = e.target.closest('[data-go="intake"]'); if (g) { e.preventDefault(); goIntake(); } });
+document.querySelectorAll('#verSeg button').forEach(b => b.onclick = () => { S.win = b.dataset.v; save(); applyProfile(); if (!document.body.classList.contains('mode-materi')) renderIntake(); });
+
+/* real-laptop checklists */
+document.querySelectorAll('.real').forEach(r => {
+  r.innerHTML = '<b class="h">💻 Sekarang praktik di laptop sendiri</b>' + r.dataset.real.split('|').map(t => `<label><input type="checkbox"> ${t}</label>`).join('');
+  r.addEventListener('change', e => e.target.closest('label').classList.toggle('on', e.target.checked));
+});
+
+/* ======================= m1 POWER ======================= */
+const P = {st:'off', menu:false, pw:false, done:new Set()};
+const PM = [['on','Nyalakan laptop (tekan ⏻)'],['login','Masuk dengan PIN 1234'],['sleep','Sleep 💤'],['wake','Bangunkan dari Sleep'],['restart','Restart 🔄'],['shutdown','Shut down ⏻']];
+const pSay = m => $('#pMsg').innerHTML = m;
+const pMark = k => { P.done.add(k); missions($('#pMis'), $('#pProg'), PM, P.done); };
+function pRender() {
+  let h = '';
+  if (P.st === 'off') h = `<div style="color:#777">💤 Laptop mati<br><small>Tekan tombol ⏻ di bawah layar</small></div>`;
+  else if (['boot', 'restarting', 'shutting'].includes(P.st)) h = `<div><div class="bootlogo"><i></i><i></i><i></i><i></i></div><div class="dots"><span></span><span></span><span></span></div><div style="margin-top:12px;font-size:.85rem;opacity:.8">${{boot:'Starting...', restarting:'Restarting...', shutting:'Shutting down...'}[P.st]}</div></div>`;
+  else if (P.st === 'sleep') h = `<div style="color:#555">🌙<br><small>Sleep · klik layar atau tekan ⏻</small></div>`;
+  else if (P.st === 'lock') h = `<div class="lockbg" data-p="unlock"><div class="tm">${nowHM()}</div><div>${nowDate()}</div><small style="margin-top:20px;opacity:.85">🖱️ Klik untuk masuk</small></div>`;
+  else if (P.st === 'pin') h = `<div class="lockbg" style="cursor:default"><div style="font-size:3rem">👤</div><b>${S.name || 'User'}</b><input id="pPin" type="password" maxlength="6" placeholder="PIN"><small style="margin-top:6px;opacity:.85">PIN = 1234, lalu Enter</small></div>`;
+  else h = `<div class="minidesk">
+      ${P.menu ? `<div class="minism"><div style="font-weight:700;margin-bottom:6px">📌 Pinned</div><div style="display:flex;gap:14px;font-size:1.4rem">🌐 ✉️ 📁 📝 🎥</div>
+        <div class="foot"><span>👤 ${S.name || 'User'}</span><button class="pwicon" data-p="pw" title="Power">⏻</button>
+        ${P.pw ? `<div class="pwmenu"><button data-p="sleep">💤 Sleep</button><button data-p="shutdown">⏻ Shut down</button><button data-p="restart">🔄 Restart</button></div>` : ''}</div></div>` : ''}
+      <div class="minitb"><button data-p="start" class="${P.menu ? 'on' : ''}"><i class="winlogo"></i></button><span>🌐</span><span>✉️</span><span>📁</span><span style="position:absolute;right:10px;font-size:.75rem">📶 🔊 🔋 ${nowHM()}</span></div></div>`;
+  $('#pScreen').innerHTML = h;
+  const pin = $('#pPin'); if (pin) { pin.focus(); pin.onkeydown = e => { if (e.key === 'Enter') { if (pin.value === '1234') { P.st = 'desk'; pMark('login'); pSay('✅ Masuk ke desktop. Lanjut: <b>Start → ⏻ → Sleep</b>.'); pRender(); } else { pin.value = ''; pSay('❌ PIN salah. Ketik <b>1234</b>.'); } } }; }
+}
+$('#pScreen').addEventListener('click', e => {
+  if (P.st === 'sleep') { P.st = 'lock'; pMark('wake'); pSay('☀️ Bangun dari Sleep. Klik layar → PIN. Lanjut: coba <b>Restart</b>.'); return pRender(); }
+  const t = e.target.closest('[data-p]');
+  if (!t) { if (P.st === 'desk' && P.menu && !e.target.closest('.minism')) { P.menu = P.pw = false; pRender(); } return; }
+  const a = t.dataset.p;
+  if (a === 'unlock') { P.st = 'pin'; pSay('🔑 Ketik PIN, tekan Enter.'); }
+  if (a === 'start') { P.menu = !P.menu; P.pw = false; if (P.menu) pSay('👉 Klik ikon <b>⏻</b> di pojok kanan bawah menu.'); }
+  if (a === 'pw') { P.pw = !P.pw; pSay('👉 Pilih <b>Sleep</b>, <b>Restart</b>, atau <b>Shut down</b>.'); }
+  if (a === 'sleep') { P.st = 'sleep'; P.menu = P.pw = false; pMark('sleep'); pSay('💤 Sleep. Klik layar atau tekan ⏻ untuk membangunkan.'); }
+  if (a === 'restart') { P.st = 'restarting'; P.menu = P.pw = false; pSay('🔄 Restarting...'); setTimeout(() => { P.st = 'lock'; pMark('restart'); pSay('🔄 Selesai restart. Masuk lagi, lalu <b>Shut down</b>.'); pRender(); }, 2000); }
+  if (a === 'shutdown') { P.st = 'shutting'; P.menu = P.pw = false; pSay('⏻ Shutting down... tunggu sampai gelap.'); setTimeout(() => { P.st = 'off'; pMark('shutdown'); pSay(P.done.size === PM.length ? '🎉 Semua langkah berhasil!' : '✅ Laptop mati dengan benar.'); pRender(); }, 2000); }
+  pRender();
+});
+$('#pBtn').onclick = () => {
+  if (P.st === 'off') { P.st = 'boot'; pMark('on'); pSay('⏳ Menyala... tunggu.'); pRender(); setTimeout(() => { P.st = 'lock'; pSay('🔒 Layar kunci. Klik layar.'); pRender(); }, 2000); }
+  else if (P.st === 'sleep') { P.st = 'lock'; pMark('wake'); pSay('☀️ Bangun dari Sleep. Klik layar → PIN.'); pRender(); }
+  else if (['desk', 'lock', 'pin'].includes(P.st)) { P.st = 'sleep'; P.menu = P.pw = false; pMark('sleep'); pSay('💡 Tombol ⏻ saat laptop menyala biasanya = <b>Sleep</b>. Untuk mati, pakai <b>Start → ⏻ → Shut down</b>.'); pRender(); }
+};
+pRender(); missions($('#pMis'), $('#pProg'), PM, P.done); pSay('👇 Tekan tombol <b>⏻</b>.');
+
+/* ======================= m2 MOUSE ======================= */
+const M = new Set(); let clicks = 0;
+function mDone(k, el) { if (M.has(k)) return; M.add(k); $(el).classList.add('ok'); $('#mCount').textContent = M.size === 5 ? '5 🎉 Semua gerakan dikuasai!' : M.size; }
+$('#mClick').onclick = () => { clicks++; $('#mClickN').textContent = clicks >= 3 ? '✅ Berhasil' : `Klik 3 kali (${clicks}/3)`; if (clicks >= 3) mDone('click', '#mt-click'); };
+$('#mRight').addEventListener('contextmenu', e => {
+  e.preventDefault(); const z = $('#mRight'), r = z.getBoundingClientRect();
+  z.querySelectorAll('.ctx').forEach(x => x.remove());
+  const m = document.createElement('div'); m.className = 'ctx';
+  m.style.left = Math.max(0, Math.min(e.clientX - r.left, r.width - 135)) + 'px'; m.style.top = Math.max(0, Math.min(e.clientY - r.top, r.height - 80)) + 'px';
+  m.innerHTML = '<div>📋 Copy</div><div>📥 Paste</div><div>🔄 Refresh</div>'; z.appendChild(m); mDone('right', '#mt-right');
+});
+$('#mRight').addEventListener('click', () => $('#mRight').querySelectorAll('.ctx').forEach(x => x.remove()));
+$('#mFold').onclick = () => { $('#mFold').classList.add('sel'); if (!M.has('dbl')) $('#mFoldT').textContent = '👆 Sekali = memilih. 2x cepat = membuka!'; };
+$('#mFold').ondblclick = () => { $('#mFold').textContent = '📂'; $('#mFoldT').innerHTML = '✅ Terbuka: 📄 Contract.pdf, 📄 Notes.docx'; mDone('dbl', '#mt-dbl'); };
+const mf = $('#mFile'), mtg = $('#mTarget'); let md = null;
+const mHit = () => { const a = mf.getBoundingClientRect(), b = mtg.getBoundingClientRect(); const cx = a.left + a.width / 2, cy = a.top + a.height / 2; return cx > b.left && cx < b.right && cy > b.top && cy < b.bottom; };
+mf.onpointerdown = e => { md = {x: e.clientX, y: e.clientY}; mf.setPointerCapture(e.pointerId); mf.classList.add('dragging'); };
+mf.onpointermove = e => { if (!md) return; mf.style.transform = `translate(${e.clientX - md.x}px,${e.clientY - md.y}px)`; mtg.classList.toggle('over', mHit()); };
+mf.onpointerup = () => { if (!md) return; const h = mHit(); md = null; mf.classList.remove('dragging'); mtg.classList.remove('over');
+  if (h) { mf.style.display = 'none'; mtg.innerHTML = '<b>📂</b>Folder Klien<br><small>📄 Invoice.pdf ✅</small>'; mDone('drag', '#mt-drag'); } else mf.style.transform = ''; };
+const sc = $('#mScroll');
+sc.innerHTML = Array.from({length: 12}, (_, i) => `<p>📩 Email ${i + 1}: Weekly update</p>`).join('') + '<p style="background:#e3f5ea"><b>🆕 Michael: Meeting moved to 3 PM</b></p>';
+sc.onscroll = () => { if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) mDone('scroll', '#mt-scroll'); };
+$('#mReset').onclick = () => {
+  M.clear(); clicks = 0; $('#mCount').textContent = '0'; document.querySelectorAll('.mt').forEach(x => x.classList.remove('ok'));
+  $('#mClickN').textContent = 'Klik 3 kali (0/3)'; $('#mRight').querySelectorAll('.ctx').forEach(x => x.remove());
+  $('#mFold').textContent = '📁'; $('#mFold').classList.remove('sel'); $('#mFoldT').textContent = 'Buka folder ini';
+  mf.style.display = ''; mf.style.transform = ''; mtg.innerHTML = '<b>📁</b>Folder Klien'; sc.scrollTop = 0;
+};
+
+/* ======================= m3 KEYBOARD ======================= */
+const ROWS = [
+  [['Backquote','`','~'],['Digit1','1','!'],['Digit2','2','@'],['Digit3','3','#'],['Digit4','4','$'],['Digit5','5','%'],['Digit6','6','^'],['Digit7','7','&'],['Digit8','8','*'],['Digit9','9','('],['Digit0','0',')'],['Minus','-','_'],['Equal','=','+'],['Backspace','⌫ Backspace','','w2']],
+  [['Tab','⇥ Tab','','w15'],...'QWERTYUIOP'.split('').map(c => ['Key' + c, c]),['BracketLeft','[','{'],['BracketRight',']','}'],['Backslash','\\','|','w15']],
+  [['CapsLock','⇪ Caps Lock','','w18'],...'ASDFGHJKL'.split('').map(c => ['Key' + c, c]),['Semicolon',';',':'],['Quote',"'",'"'],['Enter','↵ Enter','','w22']],
+  [['ShiftLeft','⇧ Shift','','w24'],...'ZXCVBNM'.split('').map(c => ['Key' + c, c]),['Comma',',','<'],['Period','.','>'],['Slash','/','?'],['ShiftRight','⇧ Shift','','w28']],
+  [['ControlLeft','Ctrl','','w15'],['MetaLeft','⊞ Win','','w15'],['AltLeft','Alt','','w15'],['Space','Spasi','','w6'],['AltRight','Alt','','w15'],['ControlRight','Ctrl','','w15']]
+];
+const CSK = new Set(['Digit2','Digit1','Comma','Period','Slash','Space','Enter','Backspace','ShiftLeft','ShiftRight','CapsLock','Quote','Semicolon']);
+const INFO = {
+  Space:'␣ <b>Spasi</b>: jarak antar kata.',
+  Enter:'↵ <b>Enter</b>: di chat/email = <b>mengirim</b>. Pindah baris di chat: <kbd class="k">Shift</kbd>+<kbd class="k">Enter</kbd>.',
+  Backspace:'⌫ <b>Backspace</b>: hapus 1 huruf di kiri kursor. Tahan untuk hapus banyak.',
+  ShiftLeft:'⇧ <b>Shift</b>: <b>tahan</b> + huruf = huruf besar. Tahan + angka = simbol di atasnya.',
+  CapsLock:'⇪ <b>Caps Lock</b>: HURUF BESAR terus. Matikan lagi setelah dipakai.',
+  Digit2:'@: tahan <kbd class="k">Shift</kbd> + <kbd class="k">2</kbd>.',
+  Digit1:'!: tahan <kbd class="k">Shift</kbd> + <kbd class="k">1</kbd>.',
+  Comma:', koma.', Period:'. titik.',
+  Slash:'/ garis miring. Dengan <kbd class="k">Shift</kbd> = <b>?</b>',
+  Semicolon:'; titik koma. Dengan <kbd class="k">Shift</kbd> = <b>:</b> (untuk jam 10:30)',
+  Quote:"' petik (I'm, don't). Dengan <kbd class=\"k\">Shift</kbd> = <b>\"</b>",
+  ControlLeft:'<b>Ctrl</b>: untuk shortcut (Ctrl+C, Ctrl+V).', AltLeft:'<b>Alt</b>: untuk Alt+Tab.', MetaLeft:'<i class="winlogo"></i> <b>Windows</b>: buka Start; shortcut Win+L, Win+Shift+S.'
+};
+INFO.ShiftRight = INFO.ShiftLeft; INFO.ControlRight = INFO.ControlLeft; INFO.AltRight = INFO.AltLeft; INFO.MetaRight = INFO.MetaLeft;
+const kbEl = $('#kb');
+kbEl.innerHTML = ROWS.map(r => `<div class="kr">${r.map(([c, l, s, w]) => `<div class="key ${w || ''} ${CSK.has(c) ? 'cs' : ''}" data-c="${c}">${s ? `<small>${s}</small>` : ''}${l}</div>`).join('')}</div>`).join('');
+function kInfo(code) {
+  let t = INFO[code];
+  if (!t) { const r = ROWS.flat().find(x => x[0] === code);
+    if (code.startsWith('Key')) t = `🔤 Huruf <b>${code.slice(3).toLowerCase()}</b> · dengan Shift: <b>${code.slice(3)}</b>`;
+    else t = r ? `Tombol <b>${r[1]}</b>${r[2] ? ` · dengan Shift: <b>${r[2]}</b>` : ''}` : ''; }
+  if (t) $('#kInfo').innerHTML = t;
+}
+const caps = e => { const on = e.getModifierState && e.getModifierState('CapsLock'); $('#capsInd').textContent = on ? 'NYALA ⚠️' : 'MATI'; $('#capsInd').classList.toggle('on', on); return on; };
+kbEl.addEventListener('click', e => { const k = e.target.closest('.key'); if (!k) return; kbEl.querySelectorAll('.lit').forEach(x => x.classList.remove('lit')); k.classList.add('lit'); kInfo(k.dataset.c); });
+document.addEventListener('keydown', e => { if (!e.target.closest || !e.target.closest('#m3')) return; const k = kbEl.querySelector(`[data-c="${e.code}"]`); if (k) k.classList.add('down'); kInfo(e.code); caps(e); });
+document.addEventListener('keyup', e => { const k = kbEl.querySelector(`[data-c="${e.code}"]`); if (k) k.classList.remove('down'); if (e.target.closest && e.target.closest('#m3')) caps(e); });
+
+const DR = [
+  ['🔠 Huruf besar di awal: tahan Shift + H', 'Hello'],
+  ['📧 Email: Shift + 2 untuk @', 'michael.brown@gmail.com'],
+  ['❓ Pertanyaan: Shift + / untuk ?', 'Are you free tomorrow?'],
+  ['🕙 Jam: Shift + ; untuk :', 'Monday, 10:30 AM'],
+  ['⌫ Perbaiki salah ketik dengan Backspace', 'Thank you', 'Thank youu'],
+  ['⇪ Nyalakan Caps Lock, ketik ASAP, lalu MATIKAN Caps Lock', 'ASAP', '', 'caps'],
+  ['↵ Ketik Noted lalu tekan Enter (= kirim)', 'Noted', '', 'enter']
+];
+const drDone = new Set();
+$('#drills').innerHTML = DR.map(([l, t, pre], i) => `<div class="drill" data-i="${i}"><div class="lb">${l}<code>${t}</code></div><input value="${pre || ''}" autocomplete="off" spellcheck="false"><div class="st">⬜</div></div>`).join('');
+function drOk(i, ok) { const d = document.querySelector(`.drill[data-i="${i}"]`); d.classList.toggle('ok', ok); d.querySelector('.st').textContent = ok ? '✅' : '⬜'; ok ? drDone.add(i) : drDone.delete(i); $('#drProg').style.width = (100 * drDone.size / DR.length) + '%'; }
+document.querySelectorAll('.drill input').forEach(inp => {
+  const i = +inp.closest('.drill').dataset.i, [, t, , mode] = DR[i];
+  inp.addEventListener('keyup', e => {
+    if (mode === 'enter') return;
+    if (mode === 'caps') { drOk(i, inp.value === t && !caps(e)); if (inp.value === t && caps(e)) $('#kInfo').innerHTML = '👍 ASAP sudah benar. Sekarang <b>matikan Caps Lock</b> (tekan sekali lagi).'; return; }
+    drOk(i, inp.value === t);
+  });
+  if (mode === 'enter') inp.addEventListener('keydown', e => { if (e.key === 'Enter') { drOk(i, inp.value.trim() === t); if (inp.value.trim() === t) $('#kInfo').innerHTML = '📤 Terkirim! Di aplikasi chat/email, Enter = kirim.'; } });
+});
+
+/* ======================= m4 TYPING ======================= */
+let SENT = [], si = 0, tStart = null; const tDone = new Set(); const tIn = $('#tIn');
+function buildSentences() {
+  SENT = [
+    ['Hi, thank you for your email.', 'Hai, terima kasih atas email Anda.'],
+    ['Good morning! How are you today?', 'Selamat pagi! Apa kabar hari ini?'],
+    ['Could you please send me the file?', 'Bisakah Anda mengirimkan file-nya?'],
+    ['I have scheduled the meeting for Monday at 10 AM.', 'Saya sudah menjadwalkan meeting hari Senin jam 10 pagi.'],
+    ['Please let me know if you have any questions.', 'Kabari saya kalau ada pertanyaan.'],
+    ['I will get back to you by the end of the day.', 'Saya akan mengabari Anda sebelum akhir hari ini.'],
+    ['Best regards, ' + (S.name || 'Rina'), 'Salam, ' + (S.name || 'Rina') + ' (penutup email)']
+  ];
+}
+function hintFor(ch) {
+  if (ch === undefined) return '🎉 Benar semua! Klik <b>Kalimat berikutnya</b>.';
+  if (ch === ' ') return '👉 Berikutnya: <kbd class="k">Spasi</kbd>';
+  if (/[A-Z]/.test(ch)) return `👉 Berikutnya: <kbd class="k">⇧ Shift</kbd> + <kbd class="k">${ch}</kbd>`;
+  const m = {',':'<kbd class="k">,</kbd>', '.':'<kbd class="k">.</kbd>', '?':'<kbd class="k">⇧ Shift</kbd> + <kbd class="k">/</kbd>', '!':'<kbd class="k">⇧ Shift</kbd> + <kbd class="k">1</kbd>', '@':'<kbd class="k">⇧ Shift</kbd> + <kbd class="k">2</kbd>', ':':'<kbd class="k">⇧ Shift</kbd> + <kbd class="k">;</kbd>'};
+  return `👉 Berikutnya: ${m[ch] || `<kbd class="k">${ch.toUpperCase()}</kbd>`}`;
+}
+function tRender() {
+  if (!SENT.length) buildSentences();
+  const tg = SENT[si][0], v = tIn.value;
+  $('#tTarget').innerHTML = tg.split('').map((c, i) => `<span class="${i < v.length ? (v[i] === c ? 'ok' : 'bad') : i === v.length ? 'cur' : ''}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  $('#tMean').innerHTML = '🇮🇩 ' + SENT[si][1];
+  let ok = 0; for (let i = 0; i < Math.min(v.length, tg.length); i++) if (v[i] === tg[i]) ok++;
+  $('#tAcc').textContent = v.length ? Math.round(100 * ok / v.length) + '%' : '-';
+  $('#tWpm').textContent = tStart && v.length > 3 ? Math.round((v.length / 5) / ((Date.now() - tStart) / 60000)) + ' kata/menit' : '-';
+  const fw = v.split('').findIndex((c, i) => c !== tg[i]);
+  if (fw >= 0) $('#tHint').innerHTML = `❌ Salah di huruf ke-${fw + 1}. Tekan <kbd class="k">⌫ Backspace</kbd>.`;
+  else if (v === tg) { $('#tHint').innerHTML = hintFor(undefined); tDone.add(si); }
+  else $('#tHint').innerHTML = hintFor(tg[v.length]);
+  $('#tDone').textContent = tDone.size + '/' + SENT.length;
+  $('#sentList').innerHTML = SENT.map((s, i) => `<button class="${i === si ? 'on' : ''}" data-i="${i}">${tDone.has(i) ? '✅' : '💬'} ${s[0]}<small>${s[1]}</small></button>`).join('');
+}
+$('#sentList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; si = +b.dataset.i; tIn.value = ''; tStart = null; tRender(); tIn.focus(); });
+tIn.addEventListener('input', () => { if (!tStart && tIn.value) tStart = Date.now(); if (!tIn.value) tStart = null; tRender(); });
+tIn.addEventListener('paste', e => { e.preventDefault(); $('#tHint').innerHTML = '😉 Latihan ini harus diketik, bukan di-paste.'; });
+$('#tReset').onclick = () => { tIn.value = ''; tStart = null; tRender(); tIn.focus(); };
+$('#tNext').onclick = () => { si = (si + 1) % SENT.length; tIn.value = ''; tStart = null; tRender(); tIn.focus(); };
+buildSentences(); tRender();
+
+/* ======================= DESKTOP SIM ======================= */
+const APPS = {
+  chrome:{i:'🌐', t:'Google Chrome', s:'Chrome', x:16, y:6, b:'<div style="background:#f1f3f4;border-radius:20px;padding:3px 10px;font-size:.75rem;margin-bottom:6px">🔒 google.com</div>🔎 <i>time in London</i><br><b style="font-size:1.1rem">09:41</b> · Tuesday (GMT)'},
+  gmail:{i:'✉️', t:'Gmail', s:'Gmail', x:34, y:14, b:'<div class="fakechat"><div class="bub in">📩 <b>Michael</b>: Can we move the call to Thursday?</div><div class="bub in">📩 <b>Sarah</b>: Invoice for December attached.</div><div class="bub out">Hi Michael, sure. I will update the calendar.</div></div>'},
+  cal:{i:'📅', t:'Google Calendar', s:'Calendar', x:22, y:8, b:'<b>📅 This week</b><br>Mon 10:00 · Team call<br>Wed 14:00 · Client onboarding<br>Thu 09:00 · Call with Michael ✏️'},
+  sheets:{i:'📊', t:'Google Sheets', s:'Sheets', x:28, y:18, b:'<table><tr><td><b>Client</b></td><td><b>Task</b></td><td><b>Status</b></td></tr><tr><td>Michael</td><td>Schedule call</td><td>✅</td></tr><tr><td>Sarah</td><td>Invoice</td><td>⏳</td></tr></table>'},
+  files:{i:'📁', t:'File Explorer', s:'Files', x:24, y:10, b:'📂 Documents<br>📂 Downloads<br>📂 Clients › Michael<br>📄 Template Email.txt'},
+  note:{i:'📝', t:'Notepad', s:'Notepad', x:30, y:20, b:'<textarea class="fakenote">Hi, thank you for your email.\nBest regards,</textarea>'},
+  zoom:{i:'🎥', t:'Zoom Meetings', s:'Zoom', x:20, y:12, b:'🎥 Meeting with Michael · 09:00<br>🎙️ Mic: Headset ✅<br>📷 Camera: ON ✅'}
+};
+class Desk {
+  constructor(el, o) {
+    this.el = el; this.o = o; this.w = {}; this.z = 10; this.active = null; this.startOpen = false; this.done = new Set(); this.alt = null;
+    (o.init || []).forEach(id => { this.w[id] = {pos:'float', min:false, z:++this.z}; this.active = id; });
+    el.addEventListener('click', e => this.click(e));
+    el.addEventListener('dblclick', e => { const t = e.target.closest('[data-dbl]'); if (t) { this.open(t.dataset.dbl); this.mark('desktop'); } });
+    this.render(); this.renderM();
+  }
+  say(m) { this.o.msgEl.innerHTML = m; }
+  mark(k) { if (this.o.missions.some(x => x[0] === k)) { this.done.add(k); this.renderM(); } }
+  renderM() { missions(this.o.mEl, this.o.pEl, this.o.missions, this.done); if (this.done.size === this.o.missions.length) this.say('🎉 <b>Semua misi selesai!</b>'); }
+  top() { let b = null; for (const [k, w] of Object.entries(this.w)) if (!w.min && (!b || w.z > this.w[b].z)) b = k; return b; }
+  open(id) { let w = this.w[id]; if (!w) w = this.w[id] = {pos:'float', min:false}; w.min = false; w.z = ++this.z; this.active = id; this.startOpen = false; this.say(`✅ <b>${APPS[id].t}</b> terbuka.`); this.render(); }
+  click(e) {
+    const t = e.target.closest('[data-act]');
+    if (!t) { if (this.startOpen && !e.target.closest('.startmenu')) { this.startOpen = false; this.render(); } return; }
+    const [a, id, x] = t.dataset.act.split(':'); e.stopPropagation(); const w = this.w[id];
+    switch (a) {
+      case 'start': this.startOpen = !this.startOpen; if (this.startOpen) { this.mark('start'); this.say('🪟 Start Menu terbuka → klik satu aplikasi.'); } this.render(); break;
+      case 'sopen': this.open(id); this.mark('fromStart'); break;
+      case 'tb':
+        if (!w) { this.open(id); this.mark('fromTaskbar'); }
+        else if (w.min) { w.min = false; w.z = ++this.z; this.active = id; this.mark('restore'); this.say(`↩️ <b>${APPS[id].t}</b> muncul lagi.`); this.render(); }
+        else if (this.active === id) { w.min = true; this.active = this.top(); this.mark('min'); this.say(`➖ <b>${APPS[id].t}</b> di-minimize. Klik ikonnya di taskbar untuk memunculkan.`); this.render(); }
+        else { w.z = ++this.z; this.active = id; this.render(); }
+        break;
+      case 'focus': if (w && this.active !== id) { w.z = ++this.z; this.active = id; this.say(`👆 Jendela aktif: <b>${APPS[id].t}</b>.`); this.render(); } break;
+      case 'min': w.min = true; this.active = this.top(); this.mark('min'); this.say(`➖ <b>${APPS[id].t}</b> di-minimize. Klik ikonnya di taskbar untuk memunculkan.`); this.render(); break;
+      case 'max': w.pos = w.pos === 'max' ? 'float' : 'max'; w.z = ++this.z; this.active = id; this.mark('max'); this.say(w.pos === 'max' ? '▢ Penuh layar. Klik ▢ lagi untuk kembali.' : '🗗 Kembali ke ukuran semula.'); this.render(); break;
+      case 'close': delete this.w[id]; this.active = this.top(); this.mark('close'); this.say(`✕ <b>${APPS[id].t}</b> ditutup.`); this.render(); break;
+      case 'snap': this.snap(id, x); this.mark('layout'); break;
+    }
+  }
+  snap(id, side) {
+    const w = this.w[id]; w.pos = side; w.min = false; w.z = ++this.z; this.active = id;
+    let msg = `🧩 <b>${APPS[id].t}</b> di sisi <b>${side === 'left' ? 'kiri' : 'kanan'}</b>.`;
+    if (this.o.assist) { const opp = side === 'left' ? 'right' : 'left'; const other = Object.keys(this.w).find(k => k !== id && !this.w[k].min && this.w[k].pos !== opp); if (other) { this.w[other].pos = opp; msg += ` <b>${APPS[other].t}</b> dipilih untuk sisi satunya → berdampingan ✅`; } }
+    this.say(msg); this.render();
+  }
+  key(k) {
+    if (k === 'alttab') return this.altTab();
+    const id = this.active; if (!id) return this.say('⚠️ Klik salah satu jendela dulu.');
+    if (k === 'left' || k === 'right') { this.snap(id, k); this.mark(k === 'left' ? 'snapL' : 'snapR'); }
+    if (k === 'up') { this.w[id].pos = 'max'; this.mark('max'); this.say(`▢ <b>${APPS[id].t}</b> penuh layar.`); this.render(); }
+  }
+  altTab() {
+    const ids = Object.keys(this.w).sort((a, b) => this.w[b].z - this.w[a].z);
+    if (ids.length < 2) return this.say('⚠️ Butuh minimal 2 aplikasi terbuka.');
+    if (!this.alt) this.alt = {ids, sel:1}; else this.alt.sel = (this.alt.sel + 1) % this.alt.ids.length;
+    clearTimeout(this.altT);
+    this.altT = setTimeout(() => { const id = this.alt.ids[this.alt.sel]; this.alt = null; const w = this.w[id]; w.min = false; w.z = ++this.z; this.active = id; this.mark('alttab'); this.say(`🔀 Pindah ke <b>${APPS[id].t}</b>.`); this.render(); }, 1200);
+    this.render();
+  }
+  render() {
+    const o = this.o; let h = `<div class="dicons">${(o.icons || []).map(id => `<div class="dicon" data-dbl="${id}" title="Klik dua kali"><span>${APPS[id].i}</span>${APPS[id].s}</div>`).join('')}</div>`;
+    for (const [id, w] of Object.entries(this.w)) { if (w.min) continue; const a = APPS[id];
+      h += `<div class="win pos-${w.pos} ${this.active === id ? 'act' : ''}" style="z-index:${w.z};left:${a.x}%;top:${a.y}%" data-act="focus:${id}">
+        <div class="wt"><span>${a.i} ${a.t}</span><div class="wbtns"><button data-act="min:${id}" title="Minimize">─</button><button class="maxb" data-act="max:${id}" title="Maximize">▢${o.layouts ? `<span class="snaplay"><span data-act="snap:${id}:left"></span><span data-act="snap:${id}:right"></span></span>` : ''}</button><button class="cls" data-act="close:${id}" title="Close">✕</button></div></div>
+        <div class="wb">${a.b}</div></div>`; }
+    if (this.startOpen) h += `<div class="startmenu"><div class="sm-search">🔍 Type here to search</div><div class="sm-title">📌 Pinned</div><div class="sm-grid">${Object.keys(APPS).map(id => `<button data-act="sopen:${id}"><span>${APPS[id].i}</span>${APPS[id].s}</button>`).join('')}</div><div class="sm-foot"><span>👤 ${S.name || 'User'}</span><span>⏻</span></div></div>`;
+    if (this.alt) h += `<div class="altov"><div class="altrow">${this.alt.ids.map((id, i) => `<div class="altc ${i === this.alt.sel ? 'sel' : ''}"><span>${APPS[id].i}</span>${APPS[id].s}</div>`).join('')}</div><small>Alt masih ditahan... Tab lagi untuk geser</small></div>`;
+    h += `<div class="taskbar"><button class="tbb ${this.startOpen ? 'on' : ''}" data-act="start" title="Start"><i class="winlogo"></i></button><div class="tbsearch">🔍 Search</div>${o.pinned.map(id => { const w = this.w[id]; return `<button class="tbb ${w ? 'open' : ''} ${w && !w.min && this.active === id ? 'act' : ''}" data-act="tb:${id}" title="${APPS[id].t}">${APPS[id].i}</button>`; }).join('')}<div class="tray">📶 🔊 🔋 <b>ENG</b> ${nowHM()}</div></div>`;
+    this.el.innerHTML = h;
+  }
+}
+const desk1 = new Desk($('#desk1'), {
+  icons:['chrome', 'files', 'note'], pinned:['chrome', 'gmail', 'files', 'note', 'zoom'],
+  missions:[['start','Klik Start'],['fromStart','Buka aplikasi dari Start'],['fromTaskbar','Buka aplikasi dari taskbar'],['desktop','Buka aplikasi dengan klik dua kali ikon desktop'],['min','Minimize (─)'],['restore','Munculkan lagi dari taskbar'],['max','Maximize (▢)'],['close','Close (✕)']],
+  mEl:$('#d1Mis'), pEl:$('#d1Prog'), msgEl:$('#d1Msg')
+});
+desk1.say('👉 Klik logo <i class="winlogo"></i> <b>Start</b> di taskbar.');
+const desk2 = new Desk($('#desk2'), {
+  init:['cal', 'gmail'], pinned:['gmail', 'cal', 'sheets', 'note'], assist:true, layouts:true,
+  missions:[['snapL','Gmail di kiri (Win + ←)'],['snapR','Satu jendela di kanan (Win + →)'],['layout','Windows 11: arahkan mouse ke ▢ → pilih kotak (Snap Layouts)'],['max','Penuh layar (Win + ↑)'],['alttab','Pindah jendela (Alt + Tab)']],
+  mEl:$('#d2Mis'), pEl:$('#d2Prog'), msgEl:$('#d2Msg')
+});
+desk2.say('👉 Klik jendela <b>Gmail</b>, lalu tombol <b>Win + ←</b>.');
+document.querySelectorAll('.simctl [data-k]').forEach(b => b.onclick = () => desk2.key(b.dataset.k));
+
+/* ======================= m6 WIFI / SOUND / DEVICES ======================= */
+const WF = {sel:null, step:0, conn:null, out:'Speakers (Realtek Audio)', devOpen:false, done:new Set()};
+const WFM = [['wifi','Tersambung ke WiFi_Rumah'],['out','Suara keluar lewat Headset']];
+const NETS = [['WiFi_Rumah', true], ['Cafe_Gratis', false], ['Tetangga_5G', true]];
+const wfSay = m => $('#wfMsg').innerHTML = m;
+function wfRender() {
+  let h = `<div class="qs"><div class="qs-h">📶 Wi-Fi <span>${WF.conn ? 'Tersambung: <b>' + WF.conn + '</b>' : 'Tidak tersambung'}</span></div>`;
+  h += NETS.map(([n, lock]) => { const s = WF.sel === n;
+    let x = `<div class="net ${s ? 'sel' : ''}" data-n="${n}"><span>📶 <b>${n}</b> ${lock ? '🔒' : ''}</span><small>${WF.conn === n ? 'Connected ✅' : lock ? 'Secured' : 'Open'}</small>`;
+    if (s && WF.conn !== n) x += WF.step === 0 ? `<div class="netx"><label><input type="checkbox" checked> Connect automatically</label><button class="btn pri" data-w="connect">Connect</button></div>`
+      : `<div class="netx">Enter the network security key<input type="password" id="wfPw" placeholder="Password"><button class="btn pri" data-w="next">Next</button></div>`;
+    return x + '</div>'; }).join('');
+  h += `<div class="qs-h" style="margin-top:12px">🔊 Sound output</div><div class="net" data-w="dev"><span>${WF.out.startsWith('Head') ? '🎧' : '🔈'} <b>${WF.out}</b></span><small>${WF.devOpen ? '▲' : '›'}</small></div>`;
+  if (WF.devOpen) h += ['Speakers (Realtek Audio)', 'Headset (USB Audio)'].map(d => `<div class="net subd ${WF.out === d ? 'sel' : ''}" data-d="${d}">${d.startsWith('Head') ? '🎧' : '🔈'} ${d}</div>`).join('');
+  $('#wfBox').innerHTML = h + '</div>';
+  const pw = $('#wfPw'); if (pw) { pw.focus(); pw.onkeydown = e => { if (e.key === 'Enter') wfNext(); }; }
+  missions($('#wfMis'), $('#wfProg'), WFM, WF.done);
+}
+function wfNext() {
+  const v = $('#wfPw').value;
+  if (WF.sel !== 'WiFi_Rumah') { wfSay('😄 Itu Wi-Fi tetangga. Pilih <b>WiFi_Rumah</b>.'); return; }
+  if (v !== 'remote2026') { wfSay("❌ <i>The network security key isn't correct.</i> Cek lagi huruf besar/kecil."); $('#wfPw').value = ''; return; }
+  wfSay('⏳ Connecting...'); setTimeout(() => { WF.conn = 'WiFi_Rumah'; WF.sel = null; WF.step = 0; WF.done.add('wifi'); wfSay('✅ Tersambung. Sekarang klik <b>Sound output</b> → pilih <b>Headset</b>.'); wfRender(); }, 900);
+}
+$('#wfBox').addEventListener('click', e => {
+  if (e.target.closest('.netx') && !e.target.closest('[data-w]')) return;
+  const w = e.target.closest('[data-w]'), n = e.target.closest('[data-n]'), d = e.target.closest('[data-d]');
+  if (w) { const a = w.dataset.w;
+    if (a === 'connect') { if (WF.sel === 'Cafe_Gratis') { WF.conn = 'Cafe_Gratis'; WF.sel = null; wfSay('⚠️ Tersambung ke Wi-Fi publik tanpa password. Kurang aman untuk data klien. Pilih <b>WiFi_Rumah</b>.'); } else { WF.step = 1; wfSay('🔑 Ketik password, lalu <b>Next</b>.'); } }
+    if (a === 'next') return wfNext();
+    if (a === 'dev') { WF.devOpen = !WF.devOpen; if (WF.devOpen) wfSay('👉 Pilih <b>Headset (USB Audio)</b>.'); }
+  } else if (d) { WF.out = d.dataset.d; WF.devOpen = false; if (WF.out.startsWith('Head')) { WF.done.add('out'); wfSay('🎧 Suara sekarang keluar lewat headset ✅'); } else wfSay('🔈 Itu speaker laptop. Pilih <b>Headset</b>.'); }
+  else if (n) { if (WF.sel !== n.dataset.n) { WF.sel = n.dataset.n; WF.step = 0; wfSay('👉 Klik <b>Connect</b>.'); } }
+  wfRender();
+});
+wfRender();
+
+$('#spkBtn').onclick = () => {
+  try { const ac = new (window.AudioContext || window.webkitAudioContext)();
+    [[880, 0], [660, .35]].forEach(([f, t]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + t + .5); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .5); });
+    $('#spkMsg').innerHTML = '👂 Terdengar dari <b>headset</b>? ✅ Siap.<br>Terdengar dari speaker laptop? → pilih headset di 🔊 taskbar, lalu tes lagi.';
+  } catch (e) { $('#spkMsg').textContent = '⚠️ Browser tidak bisa memutar suara.'; }
+};
+let micS = null, micRaf = null, micHeard = 0;
+$('#micBtn').onclick = async () => {
+  try { micS = await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch (e) { $('#micMsg').innerHTML = '⚠️ Mikrofon belum diizinkan / tidak ditemukan. Klik ikon 🔒 di sebelah alamat browser → izinkan <b>Microphone</b>, lalu coba lagi.'; return; }
+  const ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(micS).connect(an);
+  const data = new Uint8Array(an.fftSize), label = micS.getAudioTracks()[0].label || 'mikrofon'; micHeard = 0;
+  $('#micMsg').innerHTML = `🎙️ Dipakai: <b>${label}</b><br>${/headset|head|usb|bluetooth|earphone|hands/i.test(label) ? '✅ Sepertinya mic headset.' : '⚠️ Kalau ini bukan mic headset, ganti di Settings → Sound → Input.'}<br>🗣️ Sekarang bicara...`;
+  const loop = () => { an.getByteTimeDomainData(data); let s = 0; for (const v of data) s += (v - 128) ** 2; const lv = Math.min(100, Math.sqrt(s / data.length) * 4);
+    $('#micBar').style.width = lv + '%'; if (lv > 12 && ++micHeard === 15) $('#micMsg').innerHTML += '<br>🎉 <b>Suara terdeteksi!</b> Mic berfungsi.'; micRaf = requestAnimationFrame(loop); };
+  loop();
+};
+$('#micStop').onclick = () => { cancelAnimationFrame(micRaf); if (micS) micS.getTracks().forEach(t => t.stop()); micS = null; $('#micBar').style.width = '0'; };
+let camS = null;
+$('#camBtn').onclick = async () => {
+  try { camS = await navigator.mediaDevices.getUserMedia({video:true}); $('#camV').srcObject = camS; $('#camMsg').innerHTML = `📷 Dipakai: <b>${camS.getVideoTracks()[0].label || 'kamera'}</b><br>✅ Wajah di tengah, cahaya dari depan, latar rapi.`; }
+  catch (e) { $('#camMsg').innerHTML = '⚠️ Kamera belum diizinkan / dipakai aplikasi lain. Tutup Zoom/Meet, izinkan <b>Camera</b> di ikon 🔒 browser, cek juga Settings → Privacy → Camera.'; }
+};
+$('#camStop').onclick = () => { if (camS) camS.getTracks().forEach(t => t.stop()); camS = null; $('#camV').srcObject = null; };
+
+/* ======================= m7 TIME ======================= */
+const ZTZ = {WIB:'Asia/Jakarta', WITA:'Asia/Makassar', WIT:'Asia/Jayapura'}, ZOFF = {WIB:7, WITA:8, WIT:9};
+const TZO = [[-5, '(UTC-05:00) Eastern Time (US & Canada)'], [0, '(UTC+00:00) Dublin, Edinburgh, Lisbon, London'], [4, '(UTC+04:00) Abu Dhabi, Muscat'], [7, '(UTC+07:00) Bangkok, Hanoi, Jakarta'], [8, '(UTC+08:00) Kuala Lumpur, Singapore'], [9, '(UTC+09:00) Osaka, Sapporo, Tokyo'], [10, '(UTC+10:00) Canberra, Melbourne, Sydney']];
+$('#tzSel').innerHTML = TZO.map(([o, n]) => `<option value="${o}">${n}</option>`).join('');
+function tzInit() {
+  $('#tzSel').value = '0'; $('#tzAuto').classList.remove('on');
+  $('#tzTargetTxt').innerHTML = `untuk <b>${S.zone}</b> pilih <b>${TZO.find(t => t[0] === ZOFF[S.zone])[1]}</b>`;
+  $('#tzMsg').innerHTML = `😮 Jam laptop ini salah (masih zona London). Perbaiki ke <b>${S.zone}</b>: nyalakan otomatis, <b>atau</b> pilih manual.`;
+}
+const tzOk = () => { $('#tzMsg').innerHTML = `✅ Zona waktu benar (${S.zone}). Klik <b>Sync now</b>.`; };
+$('#tzAuto').onclick = () => { const on = $('#tzAuto').classList.toggle('on'); $('#tzSel').disabled = on; if (on) { $('#tzSel').value = ZOFF[S.zone]; tzOk(); } };
+$('#tzSel').onchange = () => { +$('#tzSel').value === ZOFF[S.zone] ? tzOk() : $('#tzMsg').innerHTML = `❌ Itu bukan zona ${S.zone}. Cari yang <b>UTC+0${ZOFF[S.zone]}:00</b>.`; };
+$('#tzSync').onclick = () => { $('#tzMsg').innerHTML = +$('#tzSel').value === ZOFF[S.zone] ? '🔄 Jam tersinkron dengan server waktu. 🎉 Selesai!' : '⚠️ Benarkan zona waktunya dulu.'; };
+
+$('#atTest').addEventListener('input', e => { const c = e.target.value.slice(-1);
+  $('#atMsg').innerHTML = c === '@' ? '✅ Keluar <b>@</b>. Layout <b>US</b> sudah benar.' : c === '"' ? '⚠️ Keluar <b>"</b> → layout <b>UK</b>. Ganti ke <b>English (US)</b>.' : c ? `🤔 Keluar <b>${c.replace('<', '&lt;')}</b>. Tahan Shift, lalu tekan angka 2 di baris atas.` : ''; });
+let li = 0; $('#langBtn').onclick = () => { li = 1 - li; $('#langInd').innerHTML = li ? 'IND<small>US</small>' : 'ENG<small>US</small>'; $('#atMsg').innerHTML = li ? '🔀 Sekarang <b>IND</b>. Tekan lagi untuk kembali ke ENG.' : '🔀 Kembali ke <b>ENG (US)</b>. Indikatornya ada di taskbar dekat jam.'; };
+
+function tzOff(tz) { const d = new Date(); return Math.round((new Date(d.toLocaleString('en-US', {timeZone:tz})) - new Date(d.toLocaleString('en-US', {timeZone:'UTC'}))) / 60000); }
+const OTHERS = [['🇬🇧 London', 'Europe/London'], ['🇺🇸 New York', 'America/New_York'], ['🇺🇸 Los Angeles', 'America/Los_Angeles'], ['🇦🇺 Sydney', 'Australia/Sydney'], ['🇦🇪 Dubai', 'Asia/Dubai'], ['🇸🇬 Singapura', 'Asia/Singapore']];
+function clocks() {
+  const d = new Date(), cl = CLIENTS.find(c => c[0] === S.client && c[2]);
+  const list = [];
+  if (cl) list.push([cl[1] + ' · klien', cl[2], 'cl']);
+  list.push(['🏠 Kamu (' + S.zone + ')', ZTZ[S.zone], 'me']);
+  OTHERS.forEach(o => { if (!list.some(x => x[1] === o[1])) list.push([o[0], o[1], '']); });
+  $('#clocks').innerHTML = list.slice(0, 8).map(([n, z, c]) => { const hr = +d.toLocaleString('en-GB', {timeZone:z, hour:'2-digit', hour12:false}) % 24;
+    const g = hr >= 5 && hr < 12 ? '☀️ Good morning' : hr >= 12 && hr < 18 ? '🌤️ Good afternoon' : hr >= 18 && hr < 22 ? '🌙 Good evening' : '😴 Larut malam: jangan hubungi klien';
+    return `<div class="clk ${c}"><small>${n}</small><div class="c">${d.toLocaleTimeString('id-ID', {timeZone:z, hour:'2-digit', minute:'2-digit'})}</div><small>${d.toLocaleDateString('id-ID', {timeZone:z, weekday:'long'})}</small><div class="greet">${g}</div></div>`; }).join('');
+}
+setInterval(() => { if (document.body.classList.contains('mode-materi')) clocks(); }, 20000);
+let CQ = null;
+function newQ() {
+  const cl = CLIENTS.find(c => c[0] === S.client && c[2]);
+  const cityOf = s => { const m = s.match(/\(([^)]+)\)/); return m ? m[1] : s.replace(/^\S+\s/, ''); };
+  const pool = cl ? [[cityOf(cl[1]), cl[2]]] :[['London', 'Europe/London'], ['New York', 'America/New_York'], ['Sydney', 'Australia/Sydney']];
+  const [cn, ct] = pool[Math.floor(Math.random() * pool.length)];
+  const h = 8 + Math.floor(Math.random() * 9);
+  let lm = h * 60 + (tzOff(ZTZ[S.zone]) - tzOff(ct)), day = 0;
+  if (lm >= 1440) { lm -= 1440; day = 1; } if (lm < 0) { lm += 1440; day = -1; }
+  CQ = {cn, ct, h, lm, day};
+  $('#cvQ').innerHTML = `✉️ Klien di <b>${cn}</b> minta meeting jam <b>${String(h).padStart(2, '0')}.00</b> waktu ${cn}. Jam berapa itu di tempatmu (<b>${S.zone}</b>)?`;
+  $('#cvZone').textContent = S.zone; $('#cvIn').value = '';
+  $('#cvMsg').innerHTML = '🪜 Caranya: lihat jam dunia di atas → hitung selisih jam → tambah atau kurangi. Cara cepat di dunia nyata: ketik di Google <i>"' + cn + ' time"</i>.';
+}
+$('#cvNew').onclick = newQ;
+$('#cvCheck').onclick = () => {
+  const m = $('#cvIn').value.trim().match(/^(\d{1,2})(?:[.:](\d{2}))?$/);
+  if (!m) { $('#cvMsg').innerHTML = '✏️ Tulis jam seperti <b>21.00</b> atau <b>21</b>.'; return; }
+  const ans = (+m[1]) * 60 + (+(m[2] || 0)), ok = ans === CQ.lm;
+  const diff = (tzOff(ZTZ[S.zone]) - tzOff(CQ.ct)) / 60, hh = String(Math.floor(CQ.lm / 60)).padStart(2, '0') + '.' + String(CQ.lm % 60).padStart(2, '0');
+  const dayTxt = CQ.day === 1 ? ' (<b>besoknya</b> ⚠️)' : CQ.day === -1 ? ' (<b>sehari sebelumnya</b> ⚠️)' : ' (hari yang sama)';
+  $('#cvMsg').innerHTML = (ok ? '✅ <b>Benar!</b> ' : `❌ Belum tepat. Jawaban: <b>${hh} ${S.zone}</b>. `) + `<br>🪜 ${S.zone} ${diff >= 0 ? 'lebih cepat' : 'lebih lambat'} <b>${Math.abs(diff)} jam</b> dari ${CQ.cn} → ${String(CQ.h).padStart(2, '0')}.00 ${diff >= 0 ? '+' : '−'} ${Math.abs(diff)} jam = <b>${hh}</b>${dayTxt}.`;
+};
+
+/* ======================= m9 SHORTCUTS ======================= */
+const CP = new Set(), CPM = [['copy','Salin template (Ctrl + C)'],['paste','Tempel (Ctrl + V)'],['name','Ganti [Name] → Michael'],['send','Kirim (Send)']];
+const cpR = () => missions($('#cpMis'), $('#cpProg'), CPM, CP); cpR();
+document.querySelectorAll('.tpl').forEach(t => t.addEventListener('copy', () => { CP.add('copy'); cpR(); $('#cpMsg').innerHTML = '📋 Tersalin! Klik kotak balasan → <b>Ctrl + V</b>.'; }));
+const rep = $('#cpReply');
+rep.addEventListener('paste', () => setTimeout(() => { CP.add('paste'); cpR(); $('#cpMsg').innerHTML = rep.value.includes('[Name]') ? '📥 Tertempel! Ganti <b>[Name]</b> dengan <b>Michael</b>.' : '📥 Tertempel!'; }, 0));
+rep.addEventListener('input', () => { if (CP.has('paste') && !rep.value.includes('[Name]') && /michael/i.test(rep.value)) { CP.add('name'); cpR(); $('#cpMsg').innerHTML = '✏️ Sip. Klik <b>Send</b>.'; } });
+function cpSend() {
+  const v = rep.value.trim(); if (!v) return;
+  if (v.includes('[Name]')) { $('#cpMsg').innerHTML = '⚠️ Masih ada <b>[Name]</b>! Ganti dengan <b>Michael</b> dulu.'; return; }
+  $('#cpChat').insertAdjacentHTML('beforeend', `<div class="bub out">${v.replace(/</g, '&lt;')}</div>`); rep.value = ''; CP.add('send'); cpR();
+  $('#cpMsg').innerHTML = CP.size === 4 ? '🎉 Sempurna: salin → tempel → sesuaikan → kirim.' : '📤 Terkirim. Ulangi dengan alur lengkap: Ctrl+C → Ctrl+V → ganti nama → Send.';
+}
+rep.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); cpSend(); } });
+$('#cpSend').onclick = cpSend;
+
+let shot = null;
+$('#shotBtn').onclick = () => {
+  const mk = $('#shotMock'); if (mk.querySelector('.shotov')) return;
+  const ov = document.createElement('div'); ov.className = 'shotov'; ov.innerHTML = '<div class="bar">✂️ Seret untuk memilih area</div>'; mk.appendChild(ov);
+  $('#shotMsg').innerHTML = '🖱️ <b>Seret kotak</b> di sekitar pesan error.';
+  let st = null, sel = null;
+  ov.onpointerdown = e => { const r = mk.getBoundingClientRect(); st = {x: e.clientX - r.left, y: e.clientY - r.top}; sel = document.createElement('div'); sel.className = 'shotsel'; ov.appendChild(sel); ov.setPointerCapture(e.pointerId); };
+  ov.onpointermove = e => { if (!st) return; const r = mk.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; Object.assign(sel.style, {left: Math.min(x, st.x) + 'px', top: Math.min(y, st.y) + 'px', width: Math.abs(x - st.x) + 'px', height: Math.abs(y - st.y) + 'px'}); };
+  ov.onpointerup = () => { if (!st) return; const b = {x: sel.offsetLeft, y: sel.offsetTop, w: sel.offsetWidth, h: sel.offsetHeight}; ov.remove(); st = null;
+    if (b.w < 20 || b.h < 15) { $('#shotMsg').innerHTML = '🤏 Terlalu kecil. Ulangi <b>Win + Shift + S</b>.'; return; }
+    shot = b; const t = document.createElement('div'); t.className = 'toast'; t.textContent = '📋 Screenshot disalin'; mk.appendChild(t); setTimeout(() => t.remove(), 2500);
+    $('#shotMsg').innerHTML = '📋 Tersalin otomatis. Klik kotak pesan → <b>Ctrl + V</b>.'; };
+};
+$('#ticket').addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') { e.preventDefault();
+    if (!shot) { $('#shotMsg').innerHTML = '⚠️ Belum ada screenshot. Tekan <b>Win + Shift + S</b> dulu.'; return; }
+    const mk = $('#shotMock'), sc = Math.min(1, 300 / shot.w);
+    const wrap = document.createElement('div'); wrap.style.cssText = `width:${shot.w * sc}px;height:${shot.h * sc}px;overflow:hidden;border:1px solid #9aa8b8;border-radius:6px;margin:6px 0`;
+    const inner = document.createElement('div'); inner.style.cssText = `width:${mk.offsetWidth}px;transform:scale(${sc}) translate(${-shot.x}px,${-shot.y}px);transform-origin:0 0`;
+    inner.innerHTML = mk.innerHTML; inner.querySelectorAll('.toast').forEach(x => x.remove()); wrap.appendChild(inner); $('#ticket').appendChild(wrap);
+    $('#shotMsg').innerHTML = '🎉 Screenshot masuk ke pesan. Klien bisa melihat masalahnya dengan jelas.';
+  } else if (!e.ctrlKey && !e.metaKey && e.key.length === 1) e.preventDefault();
+});
+$('#lockBtn').onclick = () => {
+  $('#lockWrap').innerHTML = `<div class="lockscr" id="lockScr"><div class="tm">${nowHM()}</div><div style="font-size:.85rem">${nowDate()}</div><div style="margin-top:8px">🔒 Terkunci</div><small style="opacity:.8">Klik untuk membuka</small></div>`;
+  $('#lockMsg').innerHTML = '✅ Terkunci. Data klien aman. Klik layar → PIN <b>1234</b> → Enter.';
+  $('#lockScr').onclick = e => { const s = $('#lockScr'); if (e.target.tagName === 'INPUT' || s.querySelector('input')) return;
+    s.innerHTML = `<div style="font-size:2rem">👤</div><b>${S.name || 'User'}</b><input type="password" placeholder="PIN" maxlength="6"><small style="opacity:.8;margin-top:4px">PIN = 1234, Enter</small>`;
+    const i = s.querySelector('input'); i.focus(); i.onkeydown = ev => { if (ev.key === 'Enter') { if (i.value === '1234') { $('#lockWrap').innerHTML = ''; $('#lockMsg').innerHTML = '🔓 Terbuka. Lanjut kerja.'; } else { i.value = ''; i.placeholder = 'PIN salah'; } } }; };
+};
+const QZ = [
+  ['🧾 Upload file ke portal klien gagal. Kamu ingin mengirim gambar errornya ke klien.', ['Win + L', 'Win + Shift + S', 'Alt + Tab', 'Ctrl + Z'], 1, 'Win + Shift + S, lalu Ctrl + V ke email/chat.'],
+  ['☕ Kamu mau meninggalkan laptop sebentar.', ['Win + L', 'Ctrl + C', 'Alt + Tab', 'Win + ↑'], 0, 'Win + L langsung mengunci layar.'],
+  ['📋 Kamu membalas 10 email dengan kalimat pembuka yang sama.', ['Ctrl + Shift + Esc', 'Win + L', 'Ctrl + C lalu Ctrl + V', 'Win + →'], 2, 'Salin sekali, tempel berkali-kali, lalu sesuaikan nama.'],
+  ['🔀 Kamu menulis email, perlu cek tanggal di kalender, lalu kembali ke email.', ['Alt + Tab', 'Ctrl + V', 'Win + L', 'Ctrl + A'], 0, 'Alt + Tab untuk pindah jendela.'],
+  ['🥶 Zoom tidak bisa diklik sama sekali menjelang meeting.', ['Win + Shift + S', 'Ctrl + Shift + Esc', 'Ctrl + C', 'Win + ←'], 1, 'Ctrl + Shift + Esc → Task Manager → End task.'],
+  ['🧩 Kamu ingin email dan spreadsheet tampil kiri-kanan.', ['Alt + Tab', 'Win + L', 'Win + ← dan Win + →', 'Ctrl + A'], 2, 'Win + ← / Win + → (Snap).']
+];
+let qs = 0; const qA = {};
+$('#quiz').innerHTML = QZ.map(([q, o], i) => `<div class="qz" data-q="${i}"><div class="q">${i + 1}. ${q}</div><div class="opts">${o.map((x, j) => `<button data-j="${j}">${x.split(' ').map(p => ['+', 'lalu', 'dan'].includes(p) ? `<span class="plus">${p}</span>` : `<kbd class="k">${p}</kbd>`).join(' ')}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+$('#quiz').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const box = b.closest('.qz'), i = +box.dataset.q; if (qA[i] !== undefined) return;
+  const j = +b.dataset.j, ok = j === QZ[i][2]; qA[i] = ok; if (ok) qs++;
+  box.querySelectorAll('button').forEach((x, k) => { if (k === QZ[i][2]) x.classList.add('right'); else if (k === j) x.classList.add('wrong'); });
+  box.querySelector('.fb').innerHTML = (ok ? '✅ ' : '❌ ') + QZ[i][3];
+  $('#qScore').innerHTML = `🏅 Skor: ${qs}/6 ${Object.keys(qA).length === 6 ? (qs === 6 ? '🎉' : '👍 Ulangi yang salah di laptop asli.') : ''}`; });
+
+/* ======================= m10 TASK MANAGER ======================= */
+const T = {open:false, sel:null, ended:false, reopened:false, done:new Set()};
+const TMM = [['open','Buka Task Manager'],['select','Pilih yang "Not responding"'],['end','End task'],['reopen','Buka lagi Zoom']];
+const TROWS = [['zoom','🎥 Zoom Meetings','Not responding','0%','640 MB'],['chrome','🌐 Google Chrome (14)','','7,2%','1.910 MB'],['gmail','✉️ Mail','','0,3%','140 MB'],['sheets','📊 Excel','','1,1%','220 MB'],['note','📝 Notepad','','0%','12 MB']];
+const tmMark = k => { T.done.add(k); missions($('#tmMis'), $('#tmProg'), TMM, T.done); };
+function tmRender() {
+  let h = '';
+  if (!T.ended) h += `<div class="win act frozen" style="left:5%;top:6%;width:58%;height:68%;z-index:2"><div class="wt"><span>🎥 Zoom Meetings (Not Responding)</span><div class="wbtns"><button>─</button><button>▢</button><button>✕</button></div></div><div class="wb" style="text-align:center;padding-top:26px"><div style="font-size:2.4rem">⏳</div>Tidak bisa diklik...<br><small>Meeting dengan Michael mulai 2 menit lagi 😟</small></div></div>`;
+  else if (T.reopened) h += `<div class="win act" style="left:5%;top:6%;width:58%;height:68%;z-index:2"><div class="wt"><span>🎥 Zoom Meetings</span><div class="wbtns"><button>─</button><button>▢</button><button>✕</button></div></div><div class="wb"><b>✅ Normal</b><br>📅 Meeting with Michael · 09:00<br><button class="btn pri" style="margin-top:8px">Join</button></div></div>`;
+  else h += `<div style="position:absolute;left:5%;top:10%"><button class="btn pri" id="tmReopen">🔄 Buka lagi Zoom</button></div>`;
+  if (T.open) h += `<div class="tmwin"><div class="hd"><span>📊 Task Manager · Processes</span><span style="cursor:pointer" id="tmClose">✕</span></div>
+    <table><tr><th>Name</th><th>Status</th><th>CPU</th><th>Memory</th></tr>${TROWS.filter(r => !(r[0] === 'zoom' && T.ended && !T.reopened)).map(r => `<tr class="row ${T.sel === r[0] ? 'sel' : ''}" data-r="${r[0]}"><td>${r[1]}</td><td class="nr">${r[0] === 'zoom' && T.reopened ? '' : r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table>
+    <div class="ft"><button class="btn ${T.sel ? 'pri' : ''}" id="tmEnd" ${T.sel ? '' : 'disabled'}>⛔ End task</button></div></div>`;
+  $('#tmScreen').innerHTML = h;
+  const ro = $('#tmReopen'); if (ro) ro.onclick = () => { T.reopened = true; tmMark('reopen'); $('#tmMsg').innerHTML = '🎉 Zoom normal lagi, siap join meeting.'; tmRender(); };
+  const cl = $('#tmClose'); if (cl) cl.onclick = () => { T.open = false; if (T.ended && !T.reopened) $('#tmMsg').innerHTML = '👉 Klik <b>Buka lagi Zoom</b>.'; tmRender(); };
+  document.querySelectorAll('#tmScreen tr.row').forEach(r => r.onclick = () => { T.sel = r.dataset.r;
+    if (T.sel === 'zoom' && !T.ended) { tmMark('select'); $('#tmMsg').innerHTML = '👆 Tepat. Klik <b>End task</b>.'; } else $('#tmMsg').innerHTML = '🤔 Status aplikasi ini normal. Cari yang <span class="nr">Not responding</span>.'; tmRender(); });
+  const en = $('#tmEnd'); if (en) en.onclick = () => {
+    if (T.sel === 'zoom' && !T.ended) { T.ended = true; T.sel = null; tmMark('end'); $('#tmMsg').innerHTML = '⛔ Zoom ditutup paksa. Tutup Task Manager (✕), lalu buka lagi Zoom.'; }
+    else $('#tmMsg').innerHTML = `⚠️ <b>${TROWS.find(r => r[0] === T.sel)[1]}</b> normal. Jangan di-End task, pekerjaan bisa hilang.`;
+    tmRender(); };
+}
+$('#tmOpen').onclick = () => { T.open = true; tmMark('open'); if (!T.ended) $('#tmMsg').innerHTML = '📊 Klik baris berstatus <span class="nr">Not responding</span>.'; tmRender(); };
+missions($('#tmMis'), $('#tmProg'), TMM, T.done); tmRender();
+
+/* ======================= CHECKLIST ======================= */
+const CK = ['🔌 Laptop terisi daya / charger terpasang', '📶 Wi-Fi tersambung dan stabil', '🎧 Headset dipilih sebagai suara keluar', '🎙️ Mic headset dipilih dan sudah dites', '📷 Kamera aktif, wajah terlihat jelas', '🕒 Jam laptop benar + jam negara klien ditambahkan', '⌨️ Keyboard ENG (US): Shift + 2 = @', '⇪ Caps Lock mati', '🧩 Email dan kalender/spreadsheet dibuka berdampingan', '📋 Template balasan siap di Notepad', '🔔 Email/chat klien di-minimize, bukan ditutup', '🔒 Ingat Win + L setiap meninggalkan laptop'];
+const ckD = new Set();
+function ckR() {
+  $('#ck').innerHTML = CK.map((t, i) => `<label class="${ckD.has(i) ? 'on' : ''}"><input type="checkbox" data-i="${i}" ${ckD.has(i) ? 'checked' : ''}> ${t}</label>`).join('');
+  $('#ckProg').style.width = (100 * ckD.size / CK.length) + '%';
+  $('#ckMsg').innerHTML = ckD.size === CK.length ? `🚀 <b>Semua siap!</b> Selamat bekerja${S.name ? ', ' + S.name : ''} 😊` : `📝 ${ckD.size}/${CK.length} siap.`;
+}
+$('#ck').addEventListener('change', e => { const i = +e.target.dataset.i; e.target.checked ? ckD.add(i) : ckD.delete(i); ckR(); });
+ckR();
+
+renderIntake();
+</script>
+</body>
+</html>
